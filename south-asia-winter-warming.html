@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Asia's Winters Compared: Who Is Warming, Drying, or Cooling | South Asia Climate Trends</title>
+    <meta name="description" content="Nine South Asian locations, one season. Winter (Dec–Feb) warming ranges from +1.67°C per decade at Rasuwagadhi to −0.13°C at Kathmandu. 30 years of ERA5 data, compared." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/south-asia-winter-warming.html" />
+
+    <meta property="og:title" content="South Asia's Winters Compared: Who Is Warming, Drying, or Cooling" />
+    <meta property="og:description" content="Winter warming across nine South Asian locations spans about 1.8°C per decade — and the fastest and slowest are both in Nepal." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/south-asia-winter-warming-rates.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Which South Asian city's winter is warming fastest?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Among the nine locations in this series, Rasuwagadhi (a ~1,880m Himalayan border crossing in Nepal) warms fastest in winter at approximately +1.67°C per decade. Among lowland cities, Islamabad leads at approximately +1.05°C per decade."}},
+        {"@type": "Question", "name": "Is any South Asian city's winter getting colder?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Kathmandu is the only location in this series with a cooling winter, at approximately −0.13°C per decade, paired with a decline in winter rainfall of roughly 30mm per decade."}},
+        {"@type": "Question", "name": "Are South Asian winters getting drier?",
+         "acceptedAnswer": {"@type": "Answer", "text": "In the northern part of the series, yes. Winter rainfall trends down at Rasuwagadhi and Kathmandu (about −30mm per decade each), Delhi (about −10mm), and Islamabad (about −8mm). Colombo (about +25mm) and Dhaka (about +9mm) trend wetter, and Karachi, Lahore, and Mumbai are close to flat."}},
+        {"@type": "Question", "name": "Does elevation explain why some winters warm faster?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Not on its own. Rasuwagadhi (~1,880m) and Islamabad (~540m) warm fastest, but Kathmandu (~1,400m), at an elevation between them, shows a cooling winter. Local factors such as valley topography and urbanization appear to matter as much as height above sea level."}},
+        {"@type": "Question", "name": "How much has winter warmed in Islamabad over 30 years?",
+         "acceptedAnswer": {"@type": "Answer", "text": "At approximately +1.05°C per decade, Islamabad's winter trend line rises from near 9.7°C in the mid-1990s to roughly 12.9°C by 2025, an increase of about 3°C."}}
+      ]
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / Winter Across South Asia
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Regional &middot; Winter &middot; Seasonal Comparison &middot; 30-Year Data</div>
+            <h1>South Asia's Winters Compared: Who Is Warming, Drying, or Cooling</h1>
+            <div class="meta">Published December 10, 2026 &middot; Regional</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Across the nine locations in this series, winter (December&ndash;February) warming ranges from approximately <strong>+1.67°C per decade</strong> at <a href="rasuwagadhi-climate-trend.html">Rasuwagadhi</a> down to <strong>&minus;0.13°C per decade</strong> at <a href="kathmandu-warming-trend.html">Kathmandu</a> &mdash; a spread of about 1.8°C per decade within a single season. Seven of the nine locations sit at +0.20°C per decade or below. Only Rasuwagadhi and <a href="islamabad-warming-trend.html">Islamabad</a> (+1.05°C per decade) are far above the pack, and the slowest location, Kathmandu, is in the same country as the fastest.
+            </div>
+
+            <p>Winter has begun again across most of South Asia, which makes it a good moment to put every winter record on this site side by side. Each city report on this site breaks out Winter (December&ndash;February) as one of four seasons, but the numbers sit in nine different articles. This piece pulls them into a single view: how fast each location's winter is warming, whether its winter rainfall is rising or falling, and what the comparison says that no single city report can.</p>
+
+            <div class="note">
+                <strong>A note on timing:</strong> every figure below comes from the 1995&ndash;2025 reanalysis record used throughout this site. The winter that is just starting is not in that data, and nothing here is a forecast for it. This is a look back at how the cold season has changed, not a prediction of what it will bring.
+            </div>
+
+            <h2>The Ranking</h2>
+            <img src="images/south-asia-winter-warming-rates.png" alt="Bar chart ranking nine South Asian locations by winter mean temperature trend in degrees Celsius per decade, 1995-2025" />
+
+            <p>Two locations stand apart. <a href="rasuwagadhi-climate-trend.html">Rasuwagadhi</a>, a Himalayan border crossing at roughly 1,880m, warms at about +1.67°C per decade in winter &mdash; the fastest seasonal rate recorded anywhere on this site. <a href="islamabad-warming-trend.html">Islamabad</a> follows at about +1.05°C per decade. Everyone else is far behind: <a href="lahore-warming-trend.html">Lahore</a> at +0.20, <a href="mumbai-climate-trends.html">Mumbai</a> at +0.15, <a href="delhi-warming-trend.html">Delhi</a> at +0.10, <a href="dhaka-warming-trend.html">Dhaka</a> and <a href="colombo-warming-trend.html">Colombo</a> at +0.05, and <a href="karachi-warming-trend.html">Karachi</a> at +0.04. <a href="kathmandu-warming-trend.html">Kathmandu</a> is the only location where winter is cooling.</p>
+
+            <h4>Key Figure: The Winter Spread</h4>
+            <div class="key-figure">~1.8°C per decade between fastest and slowest</div>
+            <p>Over a 30-year record, that spread turns into a very large gap. At these trend rates, Rasuwagadhi's winter has warmed by roughly 5°C since the mid-1990s and Islamabad's by roughly 3°C, while Kathmandu's has cooled by about 0.4°C and every other lowland city has moved by 0.6°C or less.</p>
+
+            <h2>Full Winter Comparison</h2>
+            <table>
+                <tr><th>Location</th><th>Winter warming (°C/decade)</th><th>Winter precip (mm/decade)</th><th>Approx. elevation</th></tr>
+                <tr><td><a href="rasuwagadhi-climate-trend.html">Rasuwagadhi</a></td><td>~+1.67</td><td>~&minus;30</td><td>~1,880m</td></tr>
+                <tr><td><a href="islamabad-winter-anomaly.html">Islamabad</a></td><td>~+1.05</td><td>~&minus;8</td><td>~540m</td></tr>
+                <tr><td><a href="lahore-warming-trend.html">Lahore</a></td><td>~+0.20</td><td>~+3 (flat)</td><td>~217m</td></tr>
+                <tr><td><a href="mumbai-climate-trends.html">Mumbai</a></td><td>~+0.15*</td><td>Essentially flat</td><td>Coastal</td></tr>
+                <tr><td><a href="delhi-warming-trend.html">Delhi</a></td><td>~+0.10</td><td>~&minus;10</td><td>~216m</td></tr>
+                <tr><td><a href="dhaka-warming-trend.html">Dhaka</a></td><td>~+0.05</td><td>~+9</td><td>Sea level</td></tr>
+                <tr><td><a href="colombo-warming-trend.html">Colombo</a></td><td>~+0.05</td><td>~+25</td><td>Sea level</td></tr>
+                <tr><td><a href="karachi-warming-trend.html">Karachi</a></td><td>+0.04</td><td>&minus;1.2</td><td>Sea level</td></tr>
+                <tr><td><a href="kathmandu-not-warming.html">Kathmandu</a></td><td>~&minus;0.13</td><td>~&minus;30</td><td>~1,400m</td></tr>
+            </table>
+            <p style="font-size:0.85rem; color:#565656;">* Mumbai's full-record winter trend is modest, but its winter mean jumped from about 23.9°C in 2022 to 26.1°C in 2025. See the Mumbai section below.</p>
+
+            <h2>What the Comparison Shows</h2>
+
+            <h3>1. Elevation alone doesn't explain it</h3>
+            <p>The easy reading of the ranking is that high places warm fast in winter. Rasuwagadhi (~1,880m) and Islamabad (~540m) both fit it. But <a href="kathmandu-not-warming.html">Kathmandu</a> sits at roughly 1,400m &mdash; between the two in height &mdash; and its winter is cooling. Rasuwagadhi, only a few hundred metres higher and in the same country, warms at a rate of +1.67°C per decade. The pair are the clearest evidence in this series that valley topography and local effects matter at least as much as altitude. Kathmandu's flat-to-cooling pattern is explored in more detail in our <a href="kathmandu-not-warming.html">dedicated explainer</a>.</p>
+
+            <h3>2. The fast-winter signal is regional, not national</h3>
+            <p>Pakistan alone spans most of the range. <a href="karachi-warming-trend.html">Karachi</a> and <a href="lahore-warming-trend.html">Lahore</a> have the same annual warming rate (+0.13°C per decade), yet their winters differ: Lahore at +0.20, Karachi at +0.04. <a href="islamabad-warming-trend.html">Islamabad</a>, a few hundred kilometres from Lahore, is at +1.05. A single national winter figure would hide that contrast. Our <a href="islamabad-winter-anomaly.html">Islamabad winter anomaly explainer</a> covers why urbanization and a real regional signal are both likely in play there.</p>
+
+            <h3>3. Winter rainfall is falling where winters are cold</h3>
+            <p>Winter precipitation trends down at the four northern locations: Rasuwagadhi and Kathmandu (about &minus;30mm per decade each), Delhi (about &minus;10mm), and Islamabad (about &minus;8mm). The wetter-winter trends are all in the south and east: Colombo (about +25mm per decade) and Dhaka (about +9mm). Karachi, Lahore, and Mumbai are close to flat. Winter rainfall in the north depends largely on a separate driver from temperature &mdash; the frequency and strength of western disturbance weather systems &mdash; which is why a warmer winter does not mean a wetter one. For the Islamabad rainfall side of this story, see the <a href="islamabad-annual-rainfall.html">Islamabad annual rainfall report</a>; for Delhi, the <a href="delhi-annual-rainfall.html">Delhi annual rainfall report</a>.</p>
+
+            <h3>4. The coast barely moves in winter</h3>
+            <p>Karachi (+0.04), Dhaka (+0.05), and Colombo (+0.05) have essentially flat winters across 30 years. Winter is the most stable season in all three. Ocean proximity is a plausible reason, though this data can't prove it; our <a href="coastal-vs-inland-south-asia.html">coastal vs. inland analysis</a> looks at that question across the series.</p>
+
+            <h3>5. Mumbai is a step change hiding inside a gentle trend</h3>
+            <p>Mumbai's full-record winter warming rate (about +0.15°C per decade) looks unremarkable. The year-by-year record does not. Winter mean temperature rose from about 23.9°C in 2022 to 25.2°C in 2024 and 26.1°C in 2025, roughly 2.2°C in three years. A linear trend line flattens a jump like that, and three data points do not establish a new baseline, which is why the <a href="mumbai-climate-trends.html">Mumbai report</a> treats it as something to watch rather than a confirmed shift.</p>
+
+            <h2>Why It Matters</h2>
+            <ul>
+                <li><strong>Winter is not uniformly the "safe" season.</strong> In seven of nine locations it is the quiet one. In two it is the fastest-changing. Planning that treats winter as stable everywhere will be wrong in the places where it matters most.</li>
+                <li><strong>Cold-season water supply is the exposure to watch in the north.</strong> Warmer winters combined with falling winter precipitation, as at Rasuwagadhi and Islamabad, affect snowpack, river flow, and dry-season water availability. This data shows the direction; it does not model hydrology.</li>
+                <li><strong>One regional average would hide all of this.</strong> A simple average of the nine winter rates is about +0.35°C per decade, and it describes none of the nine locations well. The spread is the finding.</li>
+            </ul>
+
+            <h2>How This Fits the Wider Series</h2>
+            <p>For the annual picture, see the <a href="fastest-warming-south-asia-city.html">full warming-rate ranking of all 9 locations</a> and the <a href="south-asia-climate-trend-report.html">South Asia climate trend report</a>. For a view of what kind of climate each city has, see <a href="south-asia-climate-zones.html">South Asia's climate zones</a>. For the record-year view, see <a href="south-asia-climate-records.html">South Asia's climate records</a>.</p>
+
+            <div class="cta-box">
+                <strong>Explore the data yourself</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Pull up any location's full seasonal charts, including its winter trend, or compare two locations directly.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Every figure here is taken from the published city reports on this site, all built on the <strong>Open-Meteo Historical Weather API</strong> using <strong>ERA5 and ERA5-Land reanalysis data</strong> from the <strong>European Centre for Medium-Range Weather Forecasts (ECMWF)</strong> via the <strong>Copernicus Climate Change Service</strong>, covering 1995 through 2025. No new modelling was done for this comparison. Trend rates are estimated by reading the linear regression trend line plotted on each location's chart, which is why they are marked "approximately." Implied 30-year changes are the decade rate multiplied by three. Seasonal boundaries follow the standard South Asian meteorological convention: Winter (December&ndash;February), Pre-Monsoon/Hot (March&ndash;May), Monsoon (June&ndash;September), and Post-Monsoon (October&ndash;November). Reanalysis grid cells of roughly 9&ndash;25km smooth over local terrain and urban effects, and that matters most in the mountain locations (Rasuwagadhi and Kathmandu) and the fast-growing capital (Islamabad). For how the dataset is built, see <a href="era5-ecmwf-data-methodology.html">How We Get Our Climate Data</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">Which South Asian city's winter is warming fastest?</p>
+            <p>Among the nine locations in this series, Rasuwagadhi (a ~1,880m Himalayan border crossing in Nepal) warms fastest in winter at approximately +1.67°C per decade. Among lowland cities, Islamabad leads at approximately +1.05°C per decade.</p>
+
+            <p class="faq-q">Is any South Asian city's winter getting colder?</p>
+            <p>Kathmandu is the only location in this series with a cooling winter, at approximately &minus;0.13°C per decade, paired with a decline in winter rainfall of roughly 30mm per decade.</p>
+
+            <p class="faq-q">Are South Asian winters getting drier?</p>
+            <p>In the northern part of the series, yes. Winter rainfall trends down at Rasuwagadhi and Kathmandu (about &minus;30mm per decade each), Delhi (about &minus;10mm), and Islamabad (about &minus;8mm). Colombo (about +25mm) and Dhaka (about +9mm) trend wetter, and Karachi, Lahore, and Mumbai are close to flat.</p>
+
+            <p class="faq-q">Does elevation explain why some winters warm faster?</p>
+            <p>Not on its own. Rasuwagadhi (~1,880m) and Islamabad (~540m) warm fastest, but Kathmandu (~1,400m), at an elevation between them, shows a cooling winter. Local factors such as valley topography and urbanization appear to matter as much as height above sea level.</p>
+
+            <p class="faq-q">How much has winter warmed in Islamabad over 30 years?</p>
+            <p>At approximately +1.05°C per decade, Islamabad's winter trend line rises from near 9.7°C in the mid-1990s to roughly 12.9°C by 2025, an increase of about 3°C.</p>
+
+            <p>See the full city reports for the complete seasonal picture: <a href="karachi-warming-trend.html">Karachi</a> &middot; <a href="delhi-warming-trend.html">Delhi</a> &middot; <a href="dhaka-warming-trend.html">Dhaka</a> &middot; <a href="colombo-warming-trend.html">Colombo</a> &middot; <a href="kathmandu-warming-trend.html">Kathmandu</a> &middot; <a href="lahore-warming-trend.html">Lahore</a> &middot; <a href="islamabad-warming-trend.html">Islamabad</a> &middot; <a href="mumbai-climate-trends.html">Mumbai</a> &middot; <a href="rasuwagadhi-climate-trend.html">Rasuwagadhi</a>.</p>
+        </article>
+
+        <footer>
+            Data source: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank">Open-Meteo Historical Weather API</a> (ERA5 / ERA5-Land reanalysis, Copernicus/ECMWF) &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
