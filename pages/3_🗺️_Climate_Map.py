@@ -1,19 +1,24 @@
 """
-Climate Map page — geographic overview of every city in the series.
---------------------------------------------------------------------
-Plots the 8 published cities on a map of South Asia, colored and sized
-by their computed 30-year trend metrics (warming rate, precipitation
-trend). Reuses the same fetch/trend utilities as the Dashboard page so
-the numbers here always match what's reported in the individual city
-articles.
+Climate Map page
+----------------
+Two views:
 
-Each city's data is fetched once and cached (see utils.fetch_historical_weather),
-so the map is slow only on the very first load after a cache reset.
+1. Climate maps (ERA5 grid)  - filled maps of average temperature and average
+   precipitation across South Asia (annual and four seasons, 1995-2025). The map
+   images are pre-drawn by build_climate_maps.py and stored in the repo's maps/
+   folder, so this view loads instantly.
+2. City trends  - the original view: every published city as a bubble, colored and
+   sized by its 30-year warming rate or precipitation trend. Reuses the same
+   fetch/trend utilities as the Dashboard page, so the numbers match the city
+   reports. Each city's data is fetched once and cached (see
+   utils.fetch_historical_weather), so this view is slow only on the first load
+   after a cache reset.
 """
 
 import sys
 import os
 import time
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -23,6 +28,13 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils import fetch_historical_weather, trend_line
 
 st.set_page_config(page_title="Climate Map", page_icon="🗺️", layout="wide")
+
+# Streamlit replaced use_container_width=True with width="stretch"; support both.
+import inspect
+_STRETCH = (
+    {"width": "stretch"} if "width" in inspect.signature(st.link_button).parameters
+    else {"use_container_width": True}
+)
 
 BASE_URL = "https://southasiaclimate.github.io/south-asia-climate-trends/"
 
@@ -107,100 +119,182 @@ def build_city_trends(cities, start_year, end_year):
     return pd.DataFrame(rows), failures
 
 
-st.title("🗺️ South Asia Climate Map")
-st.caption(
-    f"All {len(CITIES)} cities in this series, plotted by their {START_YEAR}–{END_YEAR} "
-    "trend — the same 30-year methodology used in every city report."
-)
+# ---------------------------------------------------------------------------
+# View 1: gridded ERA5 climate maps
+# ---------------------------------------------------------------------------
+MAPS_DIR = Path(__file__).resolve().parents[1] / "maps"
+PERIOD_LABELS = {
+    "annual": "Annual",
+    "winter": "Winter (Dec\u2013Feb)",
+    "pre_monsoon": "Pre-Monsoon (Mar\u2013May)",
+    "monsoon": "Monsoon (Jun\u2013Sep)",
+    "post_monsoon": "Post-Monsoon (Oct\u2013Nov)",
+}
 
-metric = st.sidebar.radio(
-    "Color cities by",
-    ["Warming rate (°C/decade)", "Precip trend (mm/decade)"],
-    help="Switches both the marker color and which metric drives marker size.",
-)
-color_scale = "RdYlBu_r" if "Warming" in metric else "BrBG"
 
-with st.spinner(f"Computing {START_YEAR}–{END_YEAR} trends for {len(CITIES)} cities... (first load can take a minute)"):
-    df, failures = build_city_trends(CITIES, START_YEAR, END_YEAR)
+def render_grid_maps():
+    st.caption(
+        "Average conditions across South Asia, 1995\u20132025, from ERA5 reanalysis on a 0.25\u00b0 grid "
+        "(about 25 km). The same dataset behind every city report on this site."
+    )
 
-if failures:
-    with st.expander(f"⚠️ {len(failures)} of {len(CITIES)} cities failed to load — click for details", expanded=False):
-        for city, err in failures:
-            st.write(f"**{city}:** {err}")
-        st.caption(
-            "Usually a transient rate-limit or timeout from the free Open-Meteo API. "
-            "Try clicking below to clear the cache and reload."
+    c1, c2 = st.columns([2, 3])
+    with c1:
+        choice = st.radio("Map", ["Temperature", "Precipitation", "Both side by side"], horizontal=True)
+    with c2:
+        period = st.radio("Period", list(PERIOD_LABELS), format_func=PERIOD_LABELS.get, horizontal=True)
+
+    keys = {"Temperature": ["temperature"], "Precipitation": ["precipitation"],
+            "Both side by side": ["temperature", "precipitation"]}[choice]
+    paths = [MAPS_DIR / f"{k}_{period}.png" for k in keys]
+
+    if not all(p.exists() for p in paths):
+        st.info(
+            "The map images are not in the repository yet. Run `build_climate_maps.py` on your computer "
+            "and upload the generated `maps` folder to the root of the repo (next to `Home.py`)."
         )
-        if st.button("🔄 Clear cache and retry"):
-            st.cache_data.clear()
-            st.rerun()
+        return
 
-if df.empty:
-    st.error("Couldn't fetch data for any city right now — the free API may be rate-limiting. Try the 'Clear cache and retry' button above in a moment.")
-    st.stop()
+    cols = st.columns(len(paths))
+    for col, p, k in zip(cols, paths, keys):
+        with col:
+            st.image(str(p), **_STRETCH)
+            st.download_button(
+                f"Download {k} map (PNG)", data=p.read_bytes(), file_name=p.name,
+                mime="image/png", key=f"dl_{k}_{period}", **_STRETCH,
+            )
 
-fig = px.scatter_geo(
-    df,
-    lat="lat",
-    lon="lon",
-    color=metric,
-    size=df[metric].abs(),
-    size_max=32,
-    hover_name="City",
-    hover_data={
-        "lat": False,
-        "lon": False,
-        "Country": True,
-        "Warming rate (°C/decade)": True,
-        "Precip trend (mm/decade)": True,
-        "Latest annual mean temp (°C)": True,
-        "Latest annual precip (mm)": True,
-    },
-    color_continuous_scale=color_scale,
-    scope="asia",
+    with st.expander("How to read these maps"):
+        st.markdown(
+            "- **Temperature** is the 2 m air temperature averaged over 1995\u20132025 (\u00b0C). "
+            "**Precipitation** is the average total for the period (mm): a full year for *Annual*, or the "
+            "season's total for the seasonal maps.\n"
+            "- Seasons follow the standard South Asian convention used across the site: Winter (Dec\u2013Feb), "
+            "Pre-Monsoon (Mar\u2013May), Monsoon (Jun\u2013Sep), Post-Monsoon (Oct\u2013Nov).\n"
+            "- Each grid cell is about 25 km across, so narrow mountain valleys, small islands and city "
+            "centres are smoothed. Mountain areas are the least certain.\n"
+            "- Ocean is left blank on purpose. Country outlines are from Natural Earth, shown for reference "
+            "only, and do not express a position on any boundary.\n"
+            "- Dots mark the locations used in the city reports."
+        )
+    st.markdown(
+        "**Data source:** [ERA5 monthly means](https://cds.climate.copernicus.eu/datasets/"
+        "reanalysis-era5-single-levels-monthly-means), ECMWF / Copernicus Climate Change Service. "
+        "See [How We Get Our Climate Data](" + BASE_URL + "era5-ecmwf-data-methodology.html)."
+    )
+
+
+# ---------------------------------------------------------------------------
+# View 2: city bubble map (original page)
+# ---------------------------------------------------------------------------
+def render_city_trends():
+    """The original view: the 8 published cities as bubbles, sized/colored by trend."""
+    metric = st.radio(
+        "Color cities by",
+        ["Warming rate (°C/decade)", "Precip trend (mm/decade)"],
+        horizontal=True,
+        help="Switches both the marker color and which metric drives marker size.",
+    )
+    color_scale = "RdYlBu_r" if "Warming" in metric else "BrBG"
+
+    with st.spinner(f"Computing {START_YEAR}–{END_YEAR} trends for {len(CITIES)} cities... (first load can take a minute)"):
+        df, failures = build_city_trends(CITIES, START_YEAR, END_YEAR)
+
+    if failures:
+        with st.expander(f"⚠️ {len(failures)} of {len(CITIES)} cities failed to load — click for details", expanded=False):
+            for city, err in failures:
+                st.write(f"**{city}:** {err}")
+            st.caption(
+                "Usually a transient rate-limit or timeout from the free Open-Meteo API. "
+                "Try clicking below to clear the cache and reload."
+            )
+            if st.button("🔄 Clear cache and retry"):
+                st.cache_data.clear()
+                st.rerun()
+
+    if df.empty:
+        st.error("Couldn't fetch data for any city right now — the free API may be rate-limiting. Try the 'Clear cache and retry' button above in a moment.")
+        return
+
+    fig = px.scatter_geo(
+        df,
+        lat="lat",
+        lon="lon",
+        color=metric,
+        size=df[metric].abs(),
+        size_max=32,
+        hover_name="City",
+        hover_data={
+            "lat": False,
+            "lon": False,
+            "Country": True,
+            "Warming rate (°C/decade)": True,
+            "Precip trend (mm/decade)": True,
+            "Latest annual mean temp (°C)": True,
+            "Latest annual precip (mm)": True,
+        },
+        color_continuous_scale=color_scale,
+        scope="asia",
+    )
+    fig.update_geos(
+        lataxis_range=[4, 38],
+        lonaxis_range=[60, 95],
+        showcountries=True,
+        countrycolor="#B8B2A0",
+        showland=True,
+        landcolor="#F6F4EF",
+        showocean=True,
+        oceancolor="#DCE9EA",
+        showlakes=False,
+        coastlinecolor="#8A8A8A",
+    )
+    fig.update_layout(
+        height=560,
+        margin=dict(l=0, r=0, t=10, b=0),
+        paper_bgcolor="#F6F4EF",
+        font=dict(family="Inter, sans-serif", color="#1A1A1A"),
+        coloraxis_colorbar=dict(title=metric.split(" (")[0]),
+    )
+    st.plotly_chart(fig, **_STRETCH)
+
+    st.divider()
+    st.subheader("City-by-city trend data")
+    st.caption("Click through to any city's full report for the season-by-season breakdown.")
+
+    display_df = df[[
+        "City", "Country", "Warming rate (°C/decade)", "Precip trend (mm/decade)",
+        "Latest annual mean temp (°C)", "Latest annual precip (mm)",
+    ]].sort_values("Warming rate (°C/decade)", ascending=False).reset_index(drop=True)
+
+    st.dataframe(display_df, **_STRETCH, hide_index=True)
+
+    cols = st.columns(4)
+    for i, row in df.sort_values("City").reset_index(drop=True).iterrows():
+        with cols[i % 4]:
+            st.link_button(f"{row['City']} report →", row["url"], **_STRETCH)
+
+    st.divider()
+    st.markdown(
+        "**Data source:** [Open-Meteo Historical Weather API](https://open-meteo.com/) "
+        f"(ERA5/ERA5-Land reanalysis), {START_YEAR}–{END_YEAR}. Trend rates are computed with the "
+        "same linear regression used throughout this site — see the "
+        "[South Asia climate trend report](https://southasiaclimate.github.io/south-asia-climate-trends/south-asia-climate-trend-report.html) "
+        "for the narrative version of this comparison."
+    )
+
+
+# ---------------------------------------------------------------------------
+st.title("\U0001F5FA\uFE0F South Asia Climate Map")
+view = st.radio(
+    "View", ["Climate maps (ERA5 grid)", "City trends"],
+    horizontal=True, label_visibility="collapsed",
 )
-fig.update_geos(
-    lataxis_range=[4, 38],
-    lonaxis_range=[60, 95],
-    showcountries=True,
-    countrycolor="#B8B2A0",
-    showland=True,
-    landcolor="#F6F4EF",
-    showocean=True,
-    oceancolor="#DCE9EA",
-    showlakes=False,
-    coastlinecolor="#8A8A8A",
-)
-fig.update_layout(
-    height=560,
-    margin=dict(l=0, r=0, t=10, b=0),
-    paper_bgcolor="#F6F4EF",
-    font=dict(family="Inter, sans-serif", color="#1A1A1A"),
-    coloraxis_colorbar=dict(title=metric.split(" (")[0]),
-)
-st.plotly_chart(fig, use_container_width=True)
+if view.startswith("Climate maps"):
+    render_grid_maps()
+else:
+    st.caption(
+        f"All {len(CITIES)} cities in this series, plotted by their {START_YEAR}\u2013{END_YEAR} "
+        "trend \u2014 the same 30-year methodology used in every city report."
+    )
+    render_city_trends()
 
-st.divider()
-st.subheader("City-by-city trend data")
-st.caption("Click through to any city's full report for the season-by-season breakdown.")
-
-display_df = df[[
-    "City", "Country", "Warming rate (°C/decade)", "Precip trend (mm/decade)",
-    "Latest annual mean temp (°C)", "Latest annual precip (mm)",
-]].sort_values("Warming rate (°C/decade)", ascending=False).reset_index(drop=True)
-
-st.dataframe(display_df, use_container_width=True, hide_index=True)
-
-cols = st.columns(4)
-for i, row in df.sort_values("City").reset_index(drop=True).iterrows():
-    with cols[i % 4]:
-        st.link_button(f"{row['City']} report →", row["url"], use_container_width=True)
-
-st.divider()
-st.markdown(
-    "**Data source:** [Open-Meteo Historical Weather API](https://open-meteo.com/) "
-    f"(ERA5/ERA5-Land reanalysis), {START_YEAR}–{END_YEAR}. Trend rates are computed with the "
-    "same linear regression used throughout this site — see the "
-    "[South Asia climate trend report](https://southasiaclimate.github.io/south-asia-climate-trends/south-asia-climate-trend-report.html) "
-    "for the narrative version of this comparison."
-)
