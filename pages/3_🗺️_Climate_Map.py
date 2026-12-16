@@ -62,60 +62,55 @@ START_YEAR = 1996
 END_YEAR = date.today().year - 1
 
 
-@st.cache_data(show_spinner=False, ttl=86400)
+@st.cache_data(show_spinner=False, ttl=7 * 86400)
+def _city_row(city, country, lat, lon, url, start_year, end_year):
+    """Fetch + compute one city. Cached per city for a week. If the API
+    fails this raises, and Streamlit does NOT cache exceptions, so a
+    failed city is simply retried on the next load while the cities that
+    worked stay cached."""
+    last_error = None
+    df = None
+    for attempt in range(4):  # retry with growing waits (rate limits)
+        try:
+            df = fetch_historical_weather(lat, lon, start_year, end_year)
+            break
+        except Exception as e:
+            last_error = e
+            time.sleep(4 * (attempt + 1))
+    if df is None:
+        raise RuntimeError(str(last_error))
+
+    yearly = df.groupby("year").agg(
+        mean_temp=("temperature_2m_mean", "mean"),
+        total_precip=("precipitation_sum", "sum"),
+    ).reset_index()
+    years = yearly["year"].values.astype(float)
+    _, temp_slope = trend_line(years, yearly["mean_temp"].values)
+    _, precip_slope = trend_line(years, yearly["total_precip"].values)
+    return {
+        "City": city,
+        "Country": country,
+        "lat": lat,
+        "lon": lon,
+        "url": BASE_URL + url,
+        "Warming rate (\u00b0C/decade)": round(temp_slope * 10, 2) if temp_slope is not None else None,
+        "Precip trend (mm/decade)": round(precip_slope * 10, 1) if precip_slope is not None else None,
+        "Latest annual mean temp (\u00b0C)": round(yearly["mean_temp"].iloc[-1], 1),
+        "Latest annual precip (mm)": round(yearly["total_precip"].iloc[-1]),
+    }
+
+
 def build_city_trends(cities, start_year, end_year):
-    """Fetch + compute annual warming rate and precip trend for every city.
-    Cached for a day so re-running the app doesn't re-hit the API for
-    cities that haven't changed. `cities` must be a tuple of tuples
-    (city, country, lat, lon, url) — kept hashable for st.cache_data.
-
-    Fetches sequentially with a small delay and a retry, since hitting
-    Open-Meteo's archive API back-to-back for 8 cities in a row can trip
-    rate limiting or a slow-response timeout partway through the loop.
-    Returns (dataframe, list_of_(city, error_message)_for_any_failures)
-    so failures are visible in the UI instead of silently dropped.
-    """
-    rows = []
-    failures = []
+    """Returns (dataframe, [(city, error), ...]). Each city is cached on
+    its own, so cities that load are never re-fetched, and only the
+    failed ones are tried again when the page is reloaded."""
+    rows, failures = [], []
     for i, (city, country, lat, lon, url) in enumerate(cities):
-        if i > 0:
-            time.sleep(1.0)  # be polite to the free API, avoid rate-limit cutoffs
-
-        df = None
-        last_error = None
-        for attempt in range(2):  # one retry on transient failures
-            try:
-                df = fetch_historical_weather(lat, lon, start_year, end_year)
-                break
-            except Exception as e:
-                last_error = e
-                if attempt == 0:
-                    time.sleep(2.0)
-
-        if df is None:
-            failures.append((city, str(last_error)))
-            continue
-
-        yearly = df.groupby("year").agg(
-            mean_temp=("temperature_2m_mean", "mean"),
-            total_precip=("precipitation_sum", "sum"),
-        ).reset_index()
-        years = yearly["year"].values.astype(float)
-
-        _, temp_slope = trend_line(years, yearly["mean_temp"].values)
-        _, precip_slope = trend_line(years, yearly["total_precip"].values)
-
-        rows.append({
-            "City": city,
-            "Country": country,
-            "lat": lat,
-            "lon": lon,
-            "url": BASE_URL + url,
-            "Warming rate (°C/decade)": round(temp_slope * 10, 2) if temp_slope is not None else None,
-            "Precip trend (mm/decade)": round(precip_slope * 10, 1) if precip_slope is not None else None,
-            "Latest annual mean temp (°C)": round(yearly["mean_temp"].iloc[-1], 1),
-            "Latest annual precip (mm)": round(yearly["total_precip"].iloc[-1]),
-        })
+        try:
+            rows.append(_city_row(city, country, lat, lon, url, start_year, end_year))
+        except Exception as e:
+            failures.append((city, str(e)))
+        time.sleep(1.5)  # be polite to the free API
     return pd.DataFrame(rows), failures
 
 
@@ -297,4 +292,5 @@ else:
         "trend \u2014 the same 30-year methodology used in every city report."
     )
     render_city_trends()
+
 
