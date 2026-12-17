@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Asia's Climate in Maps: Where It's Hottest, Wettest and Driest | South Asia Climate Trends</title>
+    <meta name="description" content="Maps of average temperature and rainfall across South Asia, 1995-2025, from ERA5 data: the hottest plains, the wettest hills, the driest deserts, and what sits where." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/south-asia-climate-maps.html" />
+
+    <meta property="og:title" content="South Asia's Climate in Maps: Where It's Hottest, Wettest and Driest" />
+    <meta property="og:description" content="Annual and seasonal maps of temperature and rainfall across South Asia, 1995-2025, built from 30 years of ERA5 data." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/south-asia-map-precipitation-annual.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which part of South Asia is the wettest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the 1995-2025 ERA5 map, the wettest areas are the northeast (Meghalaya, Assam and the Bangladesh-Myanmar border hills), the Himalayan foothills and the Western Ghats coast, where the annual average reaches the 3,000 to 6,000mm bands. Individual stations in the northeast record even more than the smoothed 25km grid can show."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which part of South Asia is the driest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Balochistan and the Sindh-Thar desert region are the driest populated areas, with annual averages below roughly 200mm, and below 100mm in parts of western Balochistan. The high, cold plateau north of the Himalaya is also very dry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is South Asia hottest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The annual mean is highest across the Indian peninsula, the Indo-Gangetic plain and Sindh, mostly 23 to 28 degrees C. The pre-monsoon season (March to May) is the hottest on average, with a broad region of central and north-west India and Sindh averaging roughly 27 to 30 degrees C, and the hottest cells at or above 30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the Western Ghats coast so much wetter than the land just east of it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Ghats force the moist south-westerly monsoon flow to rise, cool and rain out on the windward side. The land to the east sits in a rain shadow, so the monsoon-season map shows a sharp drop from about 2,000 to 4,000mm on the coast to about 400 to 800mm inland."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these maps show climate change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They show the 1995-2025 average, which is the baseline. Trends, meaning how fast each place is warming or changing in rainfall, are in our city reports and the interactive dashboard."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / Regional / Climate Maps
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Regional &middot; Maps &middot; Temperature &amp; Rainfall &middot; 1995&ndash;2025</div>
+            <h1>South Asia's Climate in Maps: Where It's Hottest, Wettest and Driest</h1>
+            <div class="meta">Published December 16, 2026 &middot; South Asia</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Averaged over 1995&ndash;2025, South Asia is <strong>hottest across the peninsula, the Gangetic plain and Sindh</strong> (annual means of roughly 23&ndash;28&deg;C), <strong>wettest on the Western Ghats, the Himalayan foothills and the north-east</strong> (about 3,000&ndash;6,000mm a year on the map), and <strong>driest in Balochistan and the Thar</strong> (under about 200mm). The pattern is set by two things: the monsoon and the mountains.
+            </div>
+
+            <p>Our city reports each describe one place. This article steps back and shows the whole region at once. The maps below are built from <strong>30 years of ERA5 reanalysis data on a 0.25&deg; grid</strong> (about 25km), the same dataset behind every city report on this site. They show the <em>average</em> climate for 1995&ndash;2025, the baseline against which the warming and rainfall trends in our <a href="south-asia-climate-trend-report.html">regional trend report</a> are measured.</p>
+
+            <div class="note">
+                <strong>How to read these maps:</strong> each colour band is a range of values, and <strong>the colour scale changes from map to map</strong>. Winter and pre-monsoon rainfall use much smaller bands than annual and monsoon rainfall, so compare the numbers on the colour bar, not the colours alone. These are averages, not trends.
+            </div>
+
+            <h2>Temperature: A Hot Plain Below a Frozen Plateau</h2>
+            <figure>
+                <img src="images/south-asia-map-temperature-annual.png" alt="Map of average annual temperature across South Asia, 1995 to 2025, from ERA5, with the plains and peninsula in red and the Himalaya and Tibetan Plateau in blue" />
+                <figcaption>Average annual temperature, 1995&ndash;2025 (ERA5, 0.25&deg; grid).</figcaption>
+            </figure>
+
+            <p>The annual temperature map splits South Asia into two very different worlds. South of the Himalaya, almost everything is red: the peninsula, the Indo-Gangetic plain, Bengal and Sindh mostly average about <strong>23&ndash;28&deg;C</strong> over the year. North of the mountains, the colours flip to blue. The Karakoram, the western Himalaya and the Tibetan Plateau average <strong>below freezing</strong>, roughly &minus;10 to 0&deg;C in many places, so a single map spans more than 30&deg;C of difference in annual mean temperature.</p>
+            <p>The change happens fast. Across a distance of a few hundred kilometres between Lahore or Delhi and the high ranges to their north, the average drops from the warm bands into the freezing ones. That sharp edge is why places like <a href="kathmandu-warming-trend.html">Kathmandu</a>, at the foot of the range, have a much milder climate than the plains to the south at similar latitudes.</p>
+
+            <h3>Where is it hottest? The pre-monsoon map</h3>
+            <figure>
+                <img src="images/south-asia-map-temperature-pre-monsoon.png" alt="Map of average March to May temperature across South Asia, 1995 to 2025, with the hottest area across Sindh, Rajasthan and central India" />
+                <figcaption>Average pre-monsoon (March&ndash;May) temperature, 1995&ndash;2025.</figcaption>
+            </figure>
+            <p>The annual map hides the peak. In <strong>March&ndash;May</strong>, before the monsoon arrives, a broad belt from Sindh through Rajasthan and the north-west plains into the Deccan averages roughly <strong>27&ndash;30&deg;C</strong> on the map, with the hottest cells at or above 30&deg;C. This is the season of South Asia's famous heatwaves, and it is the season when Delhi, Lahore and Karachi feel the strongest sun with the least cloud. Coastal cities such as <a href="mumbai-climate-trends.html">Mumbai</a> and Colombo stay a few degrees milder because the sea moderates them.</p>
+
+            <h3>Where is it coldest? The winter map</h3>
+            <figure>
+                <img src="images/south-asia-map-temperature-winter.png" alt="Map of average December to February temperature across South Asia, 1995 to 2025, with cold air over the north and mild temperatures over the south" />
+                <figcaption>Average winter (December&ndash;February) temperature, 1995&ndash;2025.</figcaption>
+            </figure>
+            <p>In <strong>December&ndash;February</strong> the north-south contrast widens. The peninsula stays warm at roughly 22&ndash;27&deg;C, while the northern plains cool to roughly 12&ndash;17&deg;C (Islamabad, higher up, is nearer 8&ndash;12&deg;C) and the mountains and plateau fall well below zero (the Tibetan side reaches roughly &minus;15 to &minus;5&deg;C on the map). This is the background for the cold nights and fog covered in our <a href="south-asia-fog-affected-cities.html">fog-affected cities</a> article and the <a href="south-asia-winter-warming.html">regional winter warming comparison</a>: the same plains that bake in May are cool and damp enough in January to hold fog for days.</p>
+
+            <h2>Rainfall: The Monsoon Draws the Map</h2>
+            <figure>
+                <img src="images/south-asia-map-precipitation-annual.png" alt="Map of average annual precipitation across South Asia, 1995 to 2025, with the wettest areas on the Western Ghats, the Himalayan foothills and the north-east, and the driest in Balochistan and Sindh" />
+                <figcaption>Average annual precipitation, 1995&ndash;2025 (mm). Note the colour bar runs from 0 to 6,000mm.</figcaption>
+            </figure>
+
+            <p>Rainfall tells a more dramatic story than temperature. Annual averages run from <strong>under 100mm</strong> to <strong>several thousand millimetres</strong> within a single map.</p>
+
+            <h4>The wettest places</h4>
+            <ul>
+                <li><strong>The north-east and the Bangladesh&ndash;Myanmar hills.</strong> The deepest blues, the 4,000&ndash;6,000mm bands, sit over Meghalaya, Assam and the hills along the eastern border. Individual stations here, such as the Cherrapunji&ndash;Mawsynram area, record even more than the smoothed 25km grid can show, which is why this map understates the very wettest spots.</li>
+                <li><strong>The Himalayan foothills.</strong> A narrow blue-green ribbon follows the southern face of the range from Kashmir through Nepal, where monsoon air is forced upward and rains out.</li>
+                <li><strong>The Western Ghats coast.</strong> A thin strip of roughly 2,000&ndash;4,000mm runs down India's west coast, with <a href="mumbai-climate-trends.html">Mumbai</a> on its edge at roughly 1,500&ndash;2,500mm and <a href="colombo-annual-rainfall.html">Colombo</a> in a similar 2,000&ndash;3,000mm band in the south-west of Sri Lanka.</li>
+            </ul>
+
+            <h4>The driest places</h4>
+            <ul>
+                <li><strong>Balochistan and the Sindh&ndash;Thar desert.</strong> The dark red areas in western Pakistan and western Rajasthan average <strong>under about 200mm a year</strong>, and under about 100mm in parts of western Balochistan. <a href="karachi-warming-trend.html">Karachi</a> sits on the wetter edge of this dry zone, with only a few hundred millimetres.</li>
+                <li><strong>The plateau north of the Himalaya.</strong> The Tibetan side and the Tarim region at the top of the map are also dark red: the mountains wring out the monsoon before it can cross.</li>
+            </ul>
+
+            <h3>The monsoon map: June to September</h3>
+            <figure>
+                <img src="images/south-asia-map-precipitation-monsoon.png" alt="Map of average June to September precipitation across South Asia, 1995 to 2025, showing heavy monsoon rain on the Western Ghats, Bangladesh and the north-east and a dry west" />
+                <figcaption>Average monsoon (June&ndash;September) precipitation, 1995&ndash;2025 (mm).</figcaption>
+            </figure>
+            <p>The monsoon season redraws the picture. The Western Ghats coast, Bengal, Bangladesh and the north-east light up in blue, while Pakistan's west stays under about 50mm. Two features stand out:</p>
+            <ul>
+                <li><strong>The rain shadow.</strong> Just east of the Western Ghats the colours drop from the 2,000&ndash;4,000mm coastal bands to around 400&ndash;800mm over the interior plateau, a fall that happens over a short distance.</li>
+                <li><strong>A gradient from east to west across the plains.</strong> Dhaka and the Ganges delta sit in the 1,000&ndash;1,500mm band, Delhi in a drier band of roughly 400&ndash;800mm, and the monsoon fades out entirely across Sindh. See the <a href="south-asia-monsoon-2026.html">2026 monsoon update</a> for how this year's season compared.</li>
+            </ul>
+            <p>Because the monsoon delivers most of the annual rain, it is also the season where changes matter most. In <a href="dhaka-annual-rainfall.html">Dhaka's annual rainfall report</a>, the monsoon accounts for about 81% of the city's net decline.</p>
+
+            <h3>The winter map: a different rain system</h3>
+            <figure>
+                <img src="images/south-asia-map-precipitation-winter.png" alt="Map of average December to February precipitation across South Asia, 1995 to 2025, with rain concentrated over northern Pakistan, Kashmir and Sri Lanka" />
+                <figcaption>Average winter (December&ndash;February) precipitation, 1995&ndash;2025 (mm). The colour scale is much smaller than on the annual map, topping out at 1,000mm.</figcaption>
+            </figure>
+            <p>In winter the monsoon is gone and a different system takes over. A band of teal and blue stretches from the Hindu Kush across northern Pakistan and Kashmir, where <strong>Western Disturbances</strong>, low-pressure systems from the Mediterranean and Middle East, bring rain and mountain snow. On the map, that zone reaches roughly 150&ndash;500mm over the three winter months, while the Punjab plains around <a href="lahore-annual-rainfall.html">Lahore</a> and <a href="islamabad-annual-rainfall.html">Islamabad</a> get far less. Most of peninsular India is nearly dry, at under about 50mm, apart from the far south and Sri Lanka, where the north-east monsoon brings rain. Delhi and Lahore average roughly 50&ndash;150mm over the three winter months, Karachi about 10&ndash;25mm and Mumbai under 10mm.</p>
+
+            <h2>A City-by-City Reading of the Maps</h2>
+            <table>
+                <tr><th>City</th><th>Annual temperature band</th><th>Annual rainfall band</th><th>What the map shows</th></tr>
+                <tr><td><a href="delhi-annual-rainfall.html">Delhi</a></td><td>~23&ndash;25&deg;C</td><td>~600&ndash;800mm</td><td>Inland plain with a hot pre-monsoon and a monsoon-dominated year</td></tr>
+                <tr><td><a href="lahore-annual-rainfall.html">Lahore</a></td><td>~22&ndash;25&deg;C</td><td>~600&ndash;800mm</td><td>Drier edge of the plain, rain in summer and from winter systems</td></tr>
+                <tr><td><a href="islamabad-annual-rainfall.html">Islamabad</a></td><td>~18&ndash;22&deg;C</td><td>~1,000&ndash;1,500mm</td><td>Foothill city, wetter than the plains because of the hills and winter systems</td></tr>
+                <tr><td><a href="karachi-warming-trend.html">Karachi</a></td><td>~25&ndash;27&deg;C</td><td>~100&ndash;400mm</td><td>Coastal desert edge, little rain outside the monsoon</td></tr>
+                <tr><td><a href="mumbai-climate-trends.html">Mumbai</a></td><td>~25&ndash;27&deg;C</td><td>~1,500&ndash;2,500mm</td><td>On the windward Ghats coast, intense monsoon rain</td></tr>
+                <tr><td><a href="colombo-annual-rainfall.html">Colombo</a></td><td>~25&ndash;27&deg;C</td><td>~2,000&ndash;3,000mm</td><td>Wet in both monsoon seasons</td></tr>
+                <tr><td><a href="dhaka-annual-rainfall.html">Dhaka</a></td><td>~25&ndash;27&deg;C</td><td>~1,500&ndash;2,500mm</td><td>Delta city in a wet monsoon zone</td></tr>
+                <tr><td><a href="kathmandu-warming-trend.html">Kathmandu</a></td><td>~15&ndash;22&deg;C</td><td>~2,000&ndash;3,000mm</td><td>Mountain valley, cooler than the plains and wet in summer</td></tr>
+            </table>
+            <p>These bands are read from the map colours at each city's grid cell and are approximate (in steep terrain such as Kathmandu, neighbouring cells differ a lot). For exact numbers and trends for each city, use the city reports or the <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">interactive dashboard</a>, which use the full daily records.</p>
+
+            <h2>Why the Map Looks This Way</h2>
+            <ul>
+                <li><strong>The Himalaya.</strong> The range blocks cold northern air from reaching the plains in winter and stops monsoon moisture from crossing north, which is why the plateau is both frozen and dry.</li>
+                <li><strong>The monsoon winds.</strong> Moist south-westerly flow from the Arabian Sea and Bay of Bengal feeds the Ghats, the foothills and the north-east. Anywhere that flow is forced uphill is wet; anywhere shielded from it is dry.</li>
+                <li><strong>The Thar and Balochistan.</strong> They lie at the western end of the monsoon's reach, where the flow is weak and the air is dry.</li>
+                <li><strong>The sea.</strong> Coasts stay a few degrees milder than inland plains, which is why Mumbai and Colombo never reach the extremes of Delhi or Lahore.</li>
+            </ul>
+            <p>For the climate-zone view of the same patterns, see our <a href="south-asia-climate-zones.html">climate zones guide</a> and the <a href="coastal-vs-inland-south-asia.html">coastal vs inland comparison</a>.</p>
+
+            <h2>What These Maps Can and Cannot Show</h2>
+            <div class="note">
+                <strong>Limits to keep in mind:</strong>
+                <ul style="margin:0.5rem 0 0 0;">
+                    <li><strong>They are averages, not trends.</strong> A hot or wet place is not necessarily warming or getting wetter. The trends are in the city reports.</li>
+                    <li><strong>25km smoothing.</strong> Narrow ridges, valleys and coastal strips are averaged into larger cells, so the sharpest extremes, such as the wettest northeastern stations, are understated.</li>
+                    <li><strong>Reanalysis rainfall is modelled.</strong> ERA5 combines a weather model with observations. It is excellent for the regional pattern, but in steep mountain terrain a local rain gauge may differ.</li>
+                    <li><strong>Borders are for reference only.</strong> Country outlines come from Natural Earth and are shown only to help locate places; they are not an authority on boundaries.</li>
+                </ul>
+            </div>
+
+            <div class="cta-box">
+                <strong>Explore all ten maps</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Switch between temperature and rainfall, view them side by side, and step through winter, pre-monsoon, monsoon and post-monsoon.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Climate_Map" target="_blank">Open the Interactive Climate Map →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Maps use <strong>ERA5 monthly averaged reanalysis on single levels</strong> (2&nbsp;m air temperature and total precipitation) from the <strong>European Centre for Medium-Range Weather Forecasts (ECMWF)</strong> via the <strong>Copernicus Climate Data Store</strong>, on a 0.25&deg; grid for 1995&ndash;2025. For each calendar month, values are averaged over the 31 years; seasons combine months (winter December&ndash;February, pre-monsoon March&ndash;May, monsoon June&ndash;September, post-monsoon October&ndash;November), and precipitation is summed over the months in each season. Temperature is converted from Kelvin to degrees Celsius. Reference: Hersbach, H. et al. (2020), <em>The ERA5 global reanalysis</em>, Quarterly Journal of the Royal Meteorological Society, doi:10.1002/qj.3803. Contains modified Copernicus Climate Change Service information. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a> for how the data is used across the site.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">Which part of South Asia is the wettest?</p>
+            <p>On the 1995-2025 ERA5 map, the wettest areas are the northeast (Meghalaya, Assam and the Bangladesh-Myanmar border hills), the Himalayan foothills and the Western Ghats coast, where the annual average reaches the 3,000 to 6,000mm bands. Individual stations in the northeast record even more than the smoothed 25km grid can show.</p>
+
+            <p class="faq-q">Which part of South Asia is the driest?</p>
+            <p>Balochistan and the Sindh-Thar desert region are the driest populated areas, with annual averages below roughly 200mm, and below 100mm in parts of western Balochistan. The high, cold plateau north of the Himalaya is also very dry.</p>
+
+            <p class="faq-q">Where is South Asia hottest?</p>
+            <p>The annual mean is highest across the Indian peninsula, the Indo-Gangetic plain and Sindh, mostly 23 to 28 degrees C. The pre-monsoon season (March to May) is the hottest on average, with a broad region of central and north-west India and Sindh averaging roughly 27 to 30 degrees C, and the hottest cells at or above 30.</p>
+
+            <p class="faq-q">Why is the Western Ghats coast so much wetter than the land just east of it?</p>
+            <p>The Ghats force the moist south-westerly monsoon flow to rise, cool and rain out on the windward side. The land to the east sits in a rain shadow, so the monsoon-season map shows a sharp drop from about 2,000 to 4,000mm on the coast to about 400 to 800mm inland.</p>
+
+            <p class="faq-q">Do these maps show climate change?</p>
+            <p>No. They show the 1995-2025 average, which is the baseline. Trends, meaning how fast each place is warming or changing in rainfall, are in our city reports and the interactive dashboard.</p>
+
+            <p>Read the full city reports: <a href="karachi-warming-trend.html">Karachi</a> &middot; <a href="delhi-warming-trend.html">Delhi</a> &middot; <a href="dhaka-warming-trend.html">Dhaka</a> &middot; <a href="colombo-warming-trend.html">Colombo</a> &middot; <a href="mumbai-climate-trends.html">Mumbai</a> &middot; <a href="lahore-warming-trend.html">Lahore</a> &middot; <a href="islamabad-warming-trend.html">Islamabad</a> &middot; <a href="kathmandu-warming-trend.html">Kathmandu</a></p>
+        </article>
+
+        <footer>
+            Data source: ERA5 reanalysis (Copernicus/ECMWF) &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
