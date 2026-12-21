@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annual Rainfall in Pakistan: How Much Rain Does Each Region Get? | South Asia Climate Trends</title>
+    <meta name="description" content="Pakistan's average annual rainfall is about 298mm, but it ranges from about 160mm in Balochistan to about 939mm in Azad Kashmir. Regional averages from PMD plus 30-year ERA5 city records for Karachi, Lahore and Islamabad." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/pakistan-annual-rainfall.html" />
+
+    <meta property="og:title" content="Annual Rainfall in Pakistan: How Much Rain Does Each Region Get?" />
+    <meta property="og:description" content="About 298mm a year nationally, from about 160mm in Balochistan to about 939mm in Azad Kashmir. Regional averages and 30-year city records." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/pakistan-rainfall-by-region.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much rain does Pakistan get in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to the Pakistan Meteorological Department's State of Pakistan Climate 2024 report, the national area-weighted long-period average is about 298mm a year (297.6mm). That is low because large parts of Sindh and Balochistan receive under about 200mm, while the northern and northeastern hills receive several times more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which part of Pakistan gets the most rain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Azad Jammu & Kashmir has the highest regional average at about 939mm a year, followed by Khyber Pakhtunkhwa at about 684mm, according to PMD. Among the cities we track, Islamabad is the wettest, typically 800 to 1,300mm a year in our ERA5 data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which part of Pakistan is the driest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Balochistan (about 160mm) and Sindh (about 172mm) have the lowest regional averages in PMD's report. On our ERA5 climate map, the driest areas, under roughly 100 to 200mm a year, lie across western Balochistan and the Sindh-Thar desert region."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rain does Karachi get compared with Lahore and Islamabad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our ERA5 data most years in Karachi fall below about 250mm, and often 50 to 150mm, though 2022 reached about 830mm. Lahore typically receives 400 to 900mm and Islamabad 800 to 1,300mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Pakistan getting more rain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our 30-year ERA5 city records, the trend is upward in Islamabad (about +60mm per decade) and Karachi (about +89mm per decade, driven by a few extreme years) and essentially flat in Lahore (about +10mm per decade). Three cities cannot describe a whole country, so this is not a national trend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Pakistan's annual rainfall so variable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rain arrives from two different systems, the summer monsoon in the east and winter western disturbances in the north, and a few extreme events can dominate a year. For example, PMD reported 2024 national rainfall about 31% above average, with Sindh about 94% above and Balochistan about 82% above."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / Pakistan / Annual Rainfall
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Pakistan &middot; Rainfall &middot; Regional Overview &middot; PMD normals + 30-Year ERA5 City Data</div>
+            <h1>Annual Rainfall in Pakistan: How Much Rain Does Each Region Get?</h1>
+            <div class="meta">Published December 21, 2026 &middot; Pakistan</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Pakistan receives about <strong>298mm of rain a year</strong> on a national area-weighted basis (PMD long-period average), which makes it a dry country overall. But the average hides a huge spread: roughly <strong>160mm in Balochistan and 172mm in Sindh</strong> against <strong>684mm in Khyber Pakhtunkhwa and 939mm in Azad Jammu &amp; Kashmir</strong>. Of the cities in our records, <strong>Islamabad is the wettest (typically 800&ndash;1,300mm)</strong>, Lahore is in the middle (400&ndash;900mm) and Karachi is the driest (most years under about 250mm).
+            </div>
+
+            <p>&ldquo;How much rain does Pakistan get?&rdquo; sounds like a simple question, but the honest answer depends on where you ask. This article puts two views side by side: the <strong>official regional averages</strong> from the Pakistan Meteorological Department (PMD), and our own <strong>30-year ERA5 records for Karachi, Lahore and Islamabad</strong>. Together they show a country with some of the driest and wettest conditions in South Asia within a few hundred kilometres of each other.</p>
+
+            <h2>Regional Averages: The Official Picture</h2>
+            <figure>
+                <img src="images/pakistan-rainfall-by-region.png" alt="Bar chart of normal annual rainfall by region of Pakistan: Azad Jammu and Kashmir 939 mm, Khyber Pakhtunkhwa 684 mm, Punjab 387 mm, Pakistan 298 mm, Gilgit-Baltistan 194 mm, Sindh 172 mm, Balochistan 160 mm" />
+                <figcaption>Normal annual rainfall by region, from PMD's State of Pakistan Climate 2024 report (area-weighted long-period average).</figcaption>
+            </figure>
+            <table>
+                <tr><th>Region</th><th>Normal (mm/year)</th><th>2024 actual (mm)</th><th>2024 vs normal</th></tr>
+                <tr><td>Azad Jammu &amp; Kashmir</td><td>939.4</td><td>816.7</td><td>&minus;13%</td></tr>
+                <tr><td>Khyber Pakhtunkhwa</td><td>684.2</td><td>711.7</td><td>+4%</td></tr>
+                <tr><td>Punjab</td><td>387.0</td><td>454.8</td><td>+18%</td></tr>
+                <tr><td>Gilgit-Baltistan</td><td>193.6</td><td>170.6</td><td>&minus;12%</td></tr>
+                <tr><td>Sindh</td><td>171.9</td><td>334.3</td><td>+94%</td></tr>
+                <tr><td>Balochistan</td><td>159.9</td><td>290.7</td><td>+82%</td></tr>
+                <tr><td><strong>Pakistan (national)</strong></td><td><strong>297.6</strong></td><td><strong>390.0</strong></td><td><strong>+31%</strong></td></tr>
+            </table>
+            <p>Two things stand out. First, <strong>the east-to-north gradient is steep</strong>: the hills of Azad Kashmir and Khyber Pakhtunkhwa receive roughly four to six times as much rain as Sindh and Balochistan. Second, <strong>2024 was a very wet year</strong>. PMD describes the national total as 31% above the long-period average and the 7th highest in 64 years, with the largest surpluses in the two driest provinces. In dry regions, a handful of storms can more than double an annual total.</p>
+            <div class="note">
+                <strong>Why area-weighted numbers look low:</strong> PMD's national figure averages rainfall over the whole country by area, so the vast, dry plateaus and deserts of Balochistan and Sindh pull it down even though the populated north and northeast are far wetter. A province average also covers its whole area, so it will differ from the figure for any single city inside it.
+            </div>
+
+            <h2>What Our 30-Year City Records Show</h2>
+            <p>The three Pakistani cities in our series sit in very different rainfall zones. These are ERA5 values for each city's grid cell over 1996&ndash;2025, so they will not match a station gauge exactly, but they show the pattern clearly.</p>
+            <table>
+                <tr><th>City</th><th>Typical annual rainfall</th><th>Trend (per decade)</th><th>Wettest year</th><th>Driest year(s)</th></tr>
+                <tr><td><a href="islamabad-annual-rainfall.html">Islamabad</a></td><td>~800&ndash;1,300mm</td><td>~+60mm</td><td>2020 (~1,440mm)</td><td>2000, 2009, 2016 (~615&ndash;680mm)</td></tr>
+                <tr><td><a href="lahore-annual-rainfall.html">Lahore</a></td><td>~400&ndash;900mm</td><td>~+10mm (essentially flat)</td><td>1996 (~890mm)</td><td>2021 (~385mm)</td></tr>
+                <tr><td><a href="karachi-annual-rainfall.html">Karachi</a></td><td>Most years under ~250mm, often 50&ndash;150mm</td><td>~+88.7mm (driven by a few extreme years)</td><td>2022 (~830mm)</td><td>Most years below ~150mm</td></tr>
+            </table>
+            <ul>
+                <li><strong>Islamabad</strong> sits at the foot of the Himalayan foothills, where both the monsoon and winter western disturbances deliver rain. Its monsoon alone typically brings roughly 230&ndash;865mm, and winter adds roughly 40&ndash;370mm.</li>
+                <li><strong>Lahore</strong> is a monsoon city: the June&ndash;September season typically brings roughly 240&ndash;660mm, and the long-term trend is essentially flat.</li>
+                <li><strong>Karachi</strong> is a desert-edge coastal city where winter and pre-monsoon rainfall are near zero and almost everything arrives in a few monsoon spells. Its rising trend is the product of a few extreme years, above all 2022.</li>
+            </ul>
+
+            <h2>Why Pakistan&rsquo;s Rainfall Is So Uneven</h2>
+            <figure>
+                <img src="images/south-asia-map-precipitation-annual.png" alt="Map of average annual precipitation across South Asia, 1995 to 2025, showing Pakistan with a dry west and south and wetter northern foothills" />
+                <figcaption>Average annual precipitation, 1995&ndash;2025 (ERA5). Pakistan's dry west and south contrast with the wetter northern foothills.</figcaption>
+            </figure>
+            <p>Our <a href="south-asia-climate-maps.html">climate map of South Asia</a> shows the structure. Pakistan lies at the western end of the monsoon's reach and in the path of winter systems from the west:</p>
+            <ul>
+                <li><strong>The monsoon fades westward.</strong> Monsoon rain is heaviest along the northern foothills and Punjab and thins out across Sindh and Balochistan, where the dark red bands show averages of roughly 100&ndash;200mm or less.</li>
+                <li><strong>Western disturbances feed the north.</strong> These winter systems bring rain and snow to Khyber Pakhtunkhwa, Kashmir and the northern hills, which is why winter matters so much in <a href="islamabad-winter-anomaly.html">Islamabad</a> but barely at all in Karachi.</li>
+                <li><strong>Mountains and deserts shape the rest.</strong> The Himalayan foothills catch the most rain, while the deserts and rain-shadow plateaus of the west and south get the least.</li>
+            </ul>
+
+            <h2>Wet Years Can Dominate the Record</h2>
+            <p>In a dry country, extreme years carry outsized weight. Three recent examples:</p>
+            <ul>
+                <li><strong>2022:</strong> Karachi's wettest year in our record, at roughly 830mm, coinciding with the catastrophic monsoon flooding across Pakistan that year.</li>
+                <li><strong>2024:</strong> PMD reports national rainfall of 390.0mm, 31% above average, with Sindh about 94% and Balochistan about 82% above their normals.</li>
+                <li><strong>2025 monsoon:</strong> PMD's monsoon update reports July&ndash;September rainfall above average nationally (+23%), with Punjab at +34%, Sindh at +26% and Balochistan at +28%, while Khyber Pakhtunkhwa and Azad Kashmir were near average. Islamabad's 2025 monsoon, roughly 865mm in our ERA5 record, was a record in our ERA5 data.</li>
+            </ul>
+            <p>For where these cities sit in the wider South Asian record, see <a href="south-asia-climate-records.html">South Asia's climate records</a>, and for how the monsoon varies from year to year across the border, see our <a href="el-nino-la-nina-indian-monsoon.html">El Niño and Indian monsoon explainer</a> and the <a href="south-asia-monsoon-2026.html">2026 monsoon update</a>.</p>
+
+            <h2>Is Rainfall in Pakistan Increasing?</h2>
+            <p>In our city records, the answer depends on the city: <strong>up in Islamabad, up in Karachi because of a few extreme years, and flat in Lahore</strong>. These are three points in a country with very different rainfall zones, so they cannot stand in for a national trend. A fair national assessment needs gauge-based, area-weighted records for every province, which is what PMD produces.</p>
+
+            <div class="cta-box">
+                <strong>See each city&rsquo;s full rainfall story</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Seasonal breakdowns, wettest and driest years, and trends for every city in our series.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Sources &amp; Methodology</h2>
+            <p>Regional normals and 2024 values: Pakistan Meteorological Department, <a href="https://cdpc.pmd.gov.pk/Pakistan_Climate_2024.pdf" target="_blank" rel="noopener">State of Pakistan Climate 2024</a> (area-weighted rainfall; the report&rsquo;s normals are the long-period average, given there as 1961&ndash;2010). 2025 monsoon: PMD, <a href="https://cdpc.pmd.gov.pk/Monsoon_2025_update/Pakistan_Monsoon_2025_Rainfall_Update.htm" target="_blank" rel="noopener">Pakistan Monsoon 2025 Rainfall Update</a> (July&ndash;September). City figures are <strong>ERA5 reanalysis</strong> (Copernicus/ECMWF) for 1996&ndash;2025, taken from our individual city reports, and values read from charts are approximate. ERA5 is a model-based product and can differ from rain-gauge records, especially in mountains. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">How much rain does Pakistan get in a year?</p>
+            <p>According to the Pakistan Meteorological Department's State of Pakistan Climate 2024 report, the national area-weighted long-period average is about 298mm a year (297.6mm). That is low because large parts of Sindh and Balochistan receive under about 200mm, while the northern and northeastern hills receive several times more.</p>
+
+            <p class="faq-q">Which part of Pakistan gets the most rain?</p>
+            <p>Azad Jammu & Kashmir has the highest regional average at about 939mm a year, followed by Khyber Pakhtunkhwa at about 684mm, according to PMD. Among the cities we track, Islamabad is the wettest, typically 800 to 1,300mm a year in our ERA5 data.</p>
+
+            <p class="faq-q">Which part of Pakistan is the driest?</p>
+            <p>Balochistan (about 160mm) and Sindh (about 172mm) have the lowest regional averages in PMD's report. On our ERA5 climate map, the driest areas, under roughly 100 to 200mm a year, lie across western Balochistan and the Sindh-Thar desert region.</p>
+
+            <p class="faq-q">How much rain does Karachi get compared with Lahore and Islamabad?</p>
+            <p>In our ERA5 data most years in Karachi fall below about 250mm, and often 50 to 150mm, though 2022 reached about 830mm. Lahore typically receives 400 to 900mm and Islamabad 800 to 1,300mm.</p>
+
+            <p class="faq-q">Is Pakistan getting more rain?</p>
+            <p>In our 30-year ERA5 city records, the trend is upward in Islamabad (about +60mm per decade) and Karachi (about +89mm per decade, driven by a few extreme years) and essentially flat in Lahore (about +10mm per decade). Three cities cannot describe a whole country, so this is not a national trend.</p>
+
+            <p class="faq-q">Why is Pakistan's annual rainfall so variable?</p>
+            <p>Rain arrives from two different systems, the summer monsoon in the east and winter western disturbances in the north, and a few extreme events can dominate a year. For example, PMD reported 2024 national rainfall about 31% above average, with Sindh about 94% above and Balochistan about 82% above.</p>
+
+            <p>Read the full city reports: <a href="karachi-annual-rainfall.html">Karachi rainfall</a> &middot; <a href="lahore-annual-rainfall.html">Lahore rainfall</a> &middot; <a href="islamabad-annual-rainfall.html">Islamabad rainfall</a> &middot; <a href="delhi-annual-rainfall.html">Delhi rainfall</a> &middot; <a href="colombo-annual-rainfall.html">Colombo rainfall</a></p>
+        </article>
+
+        <footer>
+            Data sources: Pakistan Meteorological Department; ERA5 reanalysis (Copernicus/ECMWF) &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
