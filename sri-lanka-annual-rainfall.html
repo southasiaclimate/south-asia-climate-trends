@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annual Rainfall in Sri Lanka: Wet Zone, Dry Zone and Two Monsoons | South Asia Climate Trends</title>
+    <meta name="description" content="Sri Lanka averages about 1,860mm of rain a year, from under 1,000mm in the dry zone to as much as 6,000mm in the southwest hills. Zones, monsoons, Colombo's 30-year trend and what the ERA5 map shows." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/sri-lanka-annual-rainfall.html" />
+
+    <meta property="og:title" content="Annual Rainfall in Sri Lanka: Wet Zone, Dry Zone and Two Monsoons" />
+    <meta property="og:description" content="About 1,860mm a year on average, from under 1,000mm to about 6,000mm. How Sri Lanka's two monsoons and its wet and dry zones shape the rain." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/sri-lanka-rainfall-seasons.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much rain does Sri Lanka get in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The island-wide average is about 1,860mm a year, according to the Sri Lanka Department of Meteorology, but the range is enormous: from roughly 900 to 1,000mm in the driest stations to about 6,000mm in the wettest parts of the southwest hills."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which part of Sri Lanka is the wettest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The wet zone in the southwest and the western side of the central highlands, which receives more than 2,500mm a year. On our ERA5 map, the area around Ratnapura falls in the highest bands, roughly 3,000 to 6,000mm a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which part of Sri Lanka is the driest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dry zone in the north, east and south-east receives less than 1,750mm a year. Low-rainfall stations cited in Sri Lanka's national drought plan include Mannar (about 967mm) and Hambantota (about 950mm)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the rainy season in Sri Lanka?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are two monsoons and two inter-monsoons. The southwest monsoon (May to September) mainly wets the southwest, and the northeast monsoon (December to February) brings rain to the north and east. The second inter-monsoon (October to November) is the wettest period per month for the island as a whole."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rain does Colombo get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published long-term normals for Colombo are typically about 2,400 to 2,600mm a year. Our 30-year ERA5 record shows annual totals mostly between 2,200 and 3,000mm, with the wettest years, 2023 and 2024, above 3,300mm and an upward trend of about 170mm per decade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which South Asian country has a climate most like Sri Lanka's?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In total rainfall, Sri Lanka's wet zone is closest to Mumbai (about 2,300 to 2,750mm in our ERA5 record) and the wetter parts of Bangladesh. The timing differs: Sri Lanka's wet zone gets rain in every season, while Mumbai and Dhaka receive most of theirs in the June to September monsoon."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / Sri Lanka / Annual Rainfall
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Sri Lanka &middot; Rainfall &middot; Island Overview &middot; Official Normals + 30-Year ERA5 Data</div>
+            <h1>Annual Rainfall in Sri Lanka: Wet Zone, Dry Zone and Two Monsoons</h1>
+            <div class="meta">Published December 22, 2026 &middot; Sri Lanka</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Sri Lanka receives about <strong>1,860mm of rain a year</strong> on an island-wide average (Department of Meteorology), but that number hides a range from <strong>under 1,000mm</strong> in the driest stations to about <strong>6,000mm</strong> in the wettest hills. The island has a <strong>wet zone</strong> in the southwest (over 2,500mm), an <strong>intermediate zone</strong> (1,750&ndash;2,500mm) and a <strong>dry zone</strong> in the north, east and south-east (under 1,750mm), shaped by <strong>two monsoons</strong> and a central mountain barrier. <a href="colombo-annual-rainfall.html">Colombo</a>, in the wet zone, gets roughly 2,200&ndash;3,000mm in our ERA5 record.
+            </div>
+
+            <p>Our <a href="colombo-annual-rainfall.html">Colombo rainfall report</a> covers one city on the wet southwest coast. But Sri Lanka is a small island with a surprisingly wide range of rainfall regimes: you can drive from a city that receives close to 3,000mm a year to a coast that receives about a third of that. This article puts the whole island on one page, combining official Department of Meteorology figures with what our 30-year ERA5 data and climate maps show.</p>
+
+            <h2>The Three Rainfall Zones</h2>
+            <p>Sri Lanka's national drought plan and Department of Meteorology material both define three zones by mean annual rainfall:</p>
+            <table>
+                <tr><th>Zone</th><th>Annual rainfall</th><th>Where</th></tr>
+                <tr><td><strong>Wet zone</strong></td><td>More than 2,500mm</td><td>Southwest lowlands and the western side of the central hills</td></tr>
+                <tr><td><strong>Intermediate zone</strong></td><td>1,750&ndash;2,500mm</td><td>A transition belt between the two</td></tr>
+                <tr><td><strong>Dry zone</strong></td><td>Less than 1,750mm</td><td>North, east and south-east lowland plains</td></tr>
+            </table>
+            <p>Island-wide, the Department of Meteorology gives an average of about <strong>1,860mm a year</strong> and a range of roughly <strong>950 to 6,000mm</strong>. Low-rainfall stations named in the national drought plan include <strong>Mannar (about 967mm)</strong> and <strong>Hambantota (about 950mm)</strong>. The dry zone also has a dry period of around five months when rainfall is under 50mm a month, which is why drought is a recurring concern there.</p>
+
+            <h2>Two Monsoons and Two Inter-Monsoons</h2>
+            <figure>
+                <img src="images/sri-lanka-rainfall-seasons.png" alt="Bar chart of Sri Lanka island-average rainfall by season: northeast monsoon 479 mm, first inter-monsoon 268 mm, southwest monsoon 556 mm, second inter-monsoon 558 mm" />
+                <figcaption>Island-average rainfall by season, from the Sri Lanka Department of Meteorology (1961&ndash;1990 baseline).</figcaption>
+            </figure>
+            <p>Unlike most of South Asia, where one summer monsoon dominates, Sri Lanka has a <strong>four-season rainfall calendar</strong>:</p>
+            <ul>
+                <li><strong>First inter-monsoon (March&ndash;April):</strong> about 268mm island-wide</li>
+                <li><strong>Southwest monsoon (May&ndash;September):</strong> about 556mm, falling mostly on the southwest and the western slopes of the hills.</li>
+                <li><strong>Second inter-monsoon (October&ndash;November):</strong> about 558mm, the same total as the southwest monsoon in only two months.</li>
+                <li><strong>Northeast monsoon (December&ndash;February):</strong> about 479mm, bringing rain to the north and east.</li>
+            </ul>
+            <p>The most striking fact in that list is the <strong>second inter-monsoon</strong>. Dividing each season's total by its length, October&ndash;November averages roughly <strong>279mm a month</strong>, against about 160mm a month in the northeast monsoon and about 111mm a month in the southwest monsoon. That is our arithmetic on the official totals, and it shows that the second inter-monsoon, although it is not a monsoon, is the island's wettest period per month.</p>
+            <p>The <strong>central highlands</strong> act as a barrier: they block the southwest monsoon from reaching the north and east, and shape how the northeast monsoon rain is distributed. This is the main reason a short drive can change the climate completely, and it fits the same rain-shadow logic we describe for India's Western Ghats in <a href="south-asia-climate-maps.html">South Asia's Climate in Maps</a>.</p>
+
+            <h2>What Our ERA5 Climate Map Shows</h2>
+            <p>We sampled the colour bands of our 1995&ndash;2025 ERA5 maps at several places around the island. The values are read from colour bands on a 25km grid, so they are approximate and smooth out the sharpest hill effects:</p>
+            <table>
+                <tr><th>Place</th><th>Annual</th><th>Southwest monsoon (Jun&ndash;Sep)</th><th>Northeast monsoon (Dec&ndash;Feb)</th></tr>
+                <tr><td>Ratnapura (wet zone)</td><td>~3,000&ndash;6,000mm</td><td>~1,000&ndash;1,500mm</td><td>~500&ndash;1,000mm</td></tr>
+                <tr><td>Galle (southwest coast)</td><td>~2,500&ndash;3,000mm</td><td>~800&ndash;1,000mm</td><td>~300&ndash;500mm</td></tr>
+                <tr><td>Kandy (hills)</td><td>~1,500&ndash;2,500mm</td><td>~400&ndash;600mm</td><td>~300&ndash;500mm</td></tr>
+                <tr><td>Batticaloa (east coast)</td><td>~1,500&ndash;2,000mm</td><td>~200&ndash;400mm</td><td>~500&ndash;1,000mm</td></tr>
+                <tr><td>Trincomalee (north-east)</td><td>~1,000&ndash;1,500mm</td><td>~100&ndash;400mm</td><td>~300&ndash;1,000mm</td></tr>
+                <tr><td>Anuradhapura (dry zone)</td><td>~1,000&ndash;1,500mm</td><td>~200&ndash;400mm</td><td>~200&ndash;500mm</td></tr>
+                <tr><td>Jaffna (north)</td><td>~1,000&ndash;1,500mm</td><td>~100&ndash;400mm</td><td>~300&ndash;500mm</td></tr>
+                <tr><td>Hambantota (south-east)</td><td>~1,000&ndash;1,500mm</td><td>~100&ndash;400mm</td><td>~200&ndash;500mm</td></tr>
+            </table>
+            <p>The pattern matches the official zones. Ratnapura and the southwest sit in the wet zone with heavy rain in the southwest monsoon season. The north, east and south-east are in the 1,000&ndash;1,500mm range and receive most of their rain from the northeast monsoon and inter-monsoons, with the southwest monsoon contributing little. Note that Kandy appears drier on the map than hill-station records would suggest, which is the 25km smoothing at work.</p>
+
+            <h2>Colombo: A Wet-Zone City With a Rising Trend</h2>
+            <p>For the wet-zone coast, our 30-year ERA5 record for <a href="colombo-annual-rainfall.html">Colombo</a> shows annual totals mostly between <strong>2,200 and 3,000mm</strong>, a trend of about <strong>+170mm per decade</strong>, and the two wettest years, <strong>2023 and 2024, both above 3,300mm</strong>. Published long-term normals for Colombo are lower, typically about 2,400&ndash;2,600mm, because they are averages over older periods rather than a recent trend line. The steepest seasonal rises in the Colombo record are in the pre-monsoon (about +50mm per decade) and post-monsoon (about +40mm per decade), while the southwest monsoon is the flattest (about +17mm per decade). So the steepest rises are outside the main monsoon season, though a single city cannot show an island-wide change.</p>
+            <p>For comparison across the region: Colombo's typical total is roughly four to eight times Karachi's (see <a href="pakistan-annual-rainfall.html">rainfall in Pakistan</a>) and several times Delhi's (<a href="delhi-annual-rainfall.html">Delhi rainfall</a>).</p>
+
+            <h2>Which South Asian Climate Is Most Like Sri Lanka&rsquo;s?</h2>
+            <p>By rainfall <em>total</em>, Colombo (about 2,200&ndash;3,000mm) sits alongside Mumbai (about 2,300&ndash;2,750mm in our ERA5 record) and the wetter parts of Bangladesh. By <em>timing</em>, it is quite different: Mumbai and Dhaka receive most of their rain in the June&ndash;September monsoon, while Colombo is wet in several seasons. Sri Lanka's position in the deep tropics, exposed to both monsoons, is what sets it apart. See <a href="mumbai-climate-trends.html">Mumbai</a> and <a href="dhaka-warming-trend.html">Dhaka</a> for those cities, and our <a href="south-asia-climate-zones.html">climate zones guide</a> for the wider picture.</p>
+
+            <div class="note">
+                <strong>Limits to keep in mind:</strong> Official zone thresholds and the seasonal totals come from the Department of Meteorology on a 1961&ndash;1990 baseline, so they describe an older climate than our 1995&ndash;2025 ERA5 maps. ERA5 values are modelled, on a 25km grid, and read from map colours, so treat them as approximate patterns, not station records.
+            </div>
+
+            <div class="cta-box">
+                <strong>See the full Colombo rainfall record</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Year-by-year totals, seasonal trends and comparison with other South Asian cities.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Sources &amp; Methodology</h2>
+            <p>Rainfall zones, drought-prone areas and the Mannar and Hambantota figures: <a href="https://www.unccd.int/sites/default/files/country_profile_documents/NDP%20of%20Sri%20Lanka-Final%20Report-Sept%202020.pdf" target="_blank" rel="noopener">National Drought Plan for Sri Lanka (Ministry of Environment, 2020)</a>. Island average, range and seasonal totals: Sri Lanka Department of Meteorology, as presented in <a href="https://thedocs.worldbank.org/en/doc/976511542124485653-0310022018/original/MMPMendisSRILANKAWeatherAndClimateServicesinSriLanka.pdf" target="_blank" rel="noopener">Weather and Climate Services in Sri Lanka (World Bank-hosted presentation)</a>. Zone thresholds and inter-monsoon timing: <a href="https://fews.net/asia/sri-lanka/special-report/june-2026" target="_blank" rel="noopener">FEWS NET Sri Lanka Context Report, June 2026</a>. Colombo figures and city comparisons: our <a href="colombo-annual-rainfall.html">Colombo report</a>, based on <strong>ERA5 reanalysis</strong> (Copernicus/ECMWF) for 1996&ndash;2025. Map values are read from our ERA5 climate maps (1995&ndash;2025). The Department of Meteorology defines the southwest monsoon as May&ndash;September, whereas our maps use June&ndash;September. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">How much rain does Sri Lanka get in a year?</p>
+            <p>The island-wide average is about 1,860mm a year, according to the Sri Lanka Department of Meteorology, but the range is enormous: from roughly 900 to 1,000mm in the driest stations to about 6,000mm in the wettest parts of the southwest hills.</p>
+
+            <p class="faq-q">Which part of Sri Lanka is the wettest?</p>
+            <p>The wet zone in the southwest and the western side of the central highlands, which receives more than 2,500mm a year. On our ERA5 map, the area around Ratnapura falls in the highest bands, roughly 3,000 to 6,000mm a year.</p>
+
+            <p class="faq-q">Which part of Sri Lanka is the driest?</p>
+            <p>The dry zone in the north, east and south-east receives less than 1,750mm a year. Low-rainfall stations cited in Sri Lanka's national drought plan include Mannar (about 967mm) and Hambantota (about 950mm).</p>
+
+            <p class="faq-q">When is the rainy season in Sri Lanka?</p>
+            <p>There are two monsoons and two inter-monsoons. The southwest monsoon (May to September) mainly wets the southwest, and the northeast monsoon (December to February) brings rain to the north and east. The second inter-monsoon (October to November) is the wettest period per month for the island as a whole.</p>
+
+            <p class="faq-q">How much rain does Colombo get?</p>
+            <p>Published long-term normals for Colombo are typically about 2,400 to 2,600mm a year. Our 30-year ERA5 record shows annual totals mostly between 2,200 and 3,000mm, with the wettest years, 2023 and 2024, above 3,300mm and an upward trend of about 170mm per decade.</p>
+
+            <p class="faq-q">Which South Asian country has a climate most like Sri Lanka's?</p>
+            <p>In total rainfall, Sri Lanka's wet zone is closest to Mumbai (about 2,300 to 2,750mm in our ERA5 record) and the wetter parts of Bangladesh. The timing differs: Sri Lanka's wet zone gets rain in every season, while Mumbai and Dhaka receive most of theirs in the June to September monsoon.</p>
+
+            <p>Read more: <a href="colombo-annual-rainfall.html">Colombo rainfall</a> &middot; <a href="colombo-warming-trend.html">Colombo climate trend</a> &middot; <a href="pakistan-annual-rainfall.html">Pakistan rainfall</a> &middot; <a href="south-asia-climate-maps.html">South Asia climate maps</a> &middot; <a href="south-asia-climate-records.html">Climate records</a></p>
+        </article>
+
+        <footer>
+            Data sources: Sri Lanka Department of Meteorology; ERA5 reanalysis (Copernicus/ECMWF) &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
