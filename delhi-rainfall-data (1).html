@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delhi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far) | South Asia Climate Trends</title>
+    <meta name="description" content="Delhi annual rainfall data for every year from 1996 to 2025, with monsoon totals and rain days. Last 10 years average about 752mm; 2024 was the wettest at about 1,101mm. Includes 2026 so far and a CSV download." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/delhi-rainfall-data.html" />
+
+    <meta property="og:title" content="Delhi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)" />
+    <meta property="og:description" content="Year-by-year Delhi rainfall table, last 10 years, wettest and driest years, 2026 so far, plus a CSV download." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/delhi-annual-rainfall-1996-2025.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much rainfall does Delhi get in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our 1996-2025 ERA5 record the average is about 710mm a year (median about 711mm), with individual years ranging from about 402mm (2002) to about 1,101mm (2024). Most years fall between about 500 and 900mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was Delhi's rainfall in the last 10 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From 2016 to 2025 Delhi's annual rainfall in our ERA5 data was 794, 584, 706, 625, 585, 816, 731, 861, 1,101 and 716mm. The 10-year average is about 752mm, or about 713mm if 2024 is excluded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which year was Delhi's wettest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2024, with about 1,101mm in our ERA5 data, followed by 1996 (about 976mm), 2003 (about 908mm), 2010 (about 886mm) and 1998 (about 873mm)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rain has Delhi had in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our ERA5 data, Delhi had about 911mm between 1 January and 17 December 2026, including about 655mm in June to September. That is already higher than every complete year in the record except 2024 and 1996. IMD's Safdarjung station reported 728.6mm of monsoon rain from 1 June to 23 September 2026, 16% above normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Delhi getting more rain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only slightly, and not reliably. The linear trend in our data is about +15mm per decade, but yearly totals swing by about 165mm (standard deviation), so the trend is small and not statistically significant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do these numbers differ from IMD's Safdarjung figures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading. They are smoother than a gauge and can differ a lot in individual wet years: for the 2025 monsoon, IMD's Safdarjung gauge recorded 902.6mm while ERA5 for the Delhi grid cell shows about 607mm."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / <a href="delhi-annual-rainfall.html">Delhi Rainfall</a> / Data Table
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">India &middot; Delhi &middot; Rainfall Data &middot; 1996&ndash;2025 + 2026 So Far</div>
+            <h1>Delhi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)</h1>
+            <div class="meta">Published December 23, 2026 &middot; New Delhi, India</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Delhi's average annual rainfall over 1996&ndash;2025 is about <strong>710mm</strong>. The <strong>last 10 years (2016&ndash;2025) averaged about 752mm</strong>, or about 713mm without the exceptional 2024, which was the wettest year at about <strong>1,101mm</strong>. The driest was 2002 at about 402mm. In <strong>2026 so far</strong> (to 17 December), Delhi has had about <strong>911mm</strong> in our data. Below is the full year-by-year table, with monsoon totals and rain days.
+            </div>
+
+            <p>Most pages about Delhi's rainfall give one average. If you need the actual numbers, year by year, this page lists them: the last 10 years first, then the full 30-year record, a chart, and a CSV you can download. For the trend and what is driving it, see our companion <a href="delhi-annual-rainfall.html">Delhi annual rainfall report</a>.</p>
+
+            <h2>Delhi Rainfall: The Last 10 Years (2016&ndash;2025)</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Monsoon, Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td><em>2026*</em></td><td><em>911</em></td><td><em>655</em></td><td><em>104</em></td><td><em>+28%</em></td></tr>
+                <tr><td>2025</td><td>716</td><td>606</td><td>94</td><td>+1%</td></tr>
+                <tr><td><strong>2024</strong></td><td><strong>1,101</strong></td><td><strong>990</strong></td><td><strong>84</strong></td><td><strong>+55%</strong></td></tr>
+                <tr><td>2023</td><td>860</td><td>672</td><td>98</td><td>+21%</td></tr>
+                <tr><td>2022</td><td>731</td><td>520</td><td>76</td><td>+3%</td></tr>
+                <tr><td>2021</td><td>816</td><td>578</td><td>84</td><td>+15%</td></tr>
+                <tr><td>2020</td><td>585</td><td>372</td><td>79</td><td>-18%</td></tr>
+                <tr><td>2019</td><td>625</td><td>477</td><td>87</td><td>-12%</td></tr>
+                <tr><td>2018</td><td>706</td><td>623</td><td>101</td><td>-0%</td></tr>
+                <tr><td>2017</td><td>584</td><td>481</td><td>83</td><td>-18%</td></tr>
+                <tr><td>2016</td><td>794</td><td>689</td><td>88</td><td>+12%</td></tr>
+            </table>
+            <p><strong>10-year average (2016&ndash;2025): about 752mm</strong>; median about 724mm. 2024 pulls that average up by about 40mm: without it, the average is about 713mm, almost exactly the 30-year figure. Rain days are days with at least 1mm of rain. *2026 is partial, 1 January to 17 December.</p>
+
+            <figure>
+                <img src="images/delhi-annual-rainfall-1996-2025.png" alt="Bar chart of Delhi annual rainfall from 1996 to 2025 with the 30-year average of 710 mm, 2024 highlighted as the wettest year at 1,101 mm, and a partial 2026 bar at 911 mm" />
+                <figcaption>Delhi annual rainfall, 1996&ndash;2025 (ERA5). The hatched 2026 bar is partial, to 17 December.</figcaption>
+            </figure>
+
+            <h2>Key Numbers From the 30-Year Record</h2>
+            <table>
+                <tr><th>Measure</th><th>Value (ERA5, Delhi grid cell)</th></tr>
+                <tr><td>Average annual rainfall, 1996&ndash;2025</td><td>~710mm (median ~711mm)</td></tr>
+                <tr><td>Wettest years</td><td>2024 (~1,101mm), 1996 (~976mm), 2003 (~908mm), 2010 (~886mm), 1998 (~873mm)</td></tr>
+                <tr><td>Driest years</td><td>2002 (~402mm), 2009 (~427mm), 2004 (~475mm), 2014 (~494mm), 2006 (~549mm)</td></tr>
+                <tr><td>Decade averages</td><td>1996&ndash;2005: ~717mm &middot; 2006&ndash;2015: ~659mm &middot; 2016&ndash;2025: ~752mm</td></tr>
+                <tr><td>Monsoon share of the year</td><td>About 79% on average (June&ndash;September, about 567mm a year)</td></tr>
+                <tr><td>Rain days per year (&ge;1mm)</td><td>58 to 111, about 87 on average over the last 10 years</td></tr>
+                <tr><td>Linear trend</td><td>About +15mm per decade (not statistically significant)</td></tr>
+            </table>
+            <p>Two points stand out. First, <strong>Delhi's rainfall is very variable</strong>: totals swing by about 165mm from one year to the next (standard deviation), so a single wet or dry year says little about the climate. Second, <strong>the long-term trend is small</strong>. The upward slope of about 15mm per decade is tiny compared with those swings and is not statistically distinguishable from zero. The recent decade looks wetter largely because of 2024 and a dry 2006&ndash;2015 decade before it.</p>
+
+            <h2>2026 So Far</h2>
+            <p>Between 1 January and 17 December 2026, our ERA5 data shows about <strong>911mm</strong> of rain in Delhi, of which about <strong>655mm</strong> fell in June&ndash;September. If that holds, 2026 will rank as the <strong>third-wettest year</strong> in the record, behind 2024 and 1996. This is a partial year, so it can still rise slightly, and the last few days of data are not yet available.</p>
+            <p>The official gauge record agrees on the direction. IMD's Safdarjung observatory reported <strong>728.6mm of monsoon rain from 1 June to 23 September 2026, 16% above normal</strong>, with the monsoon leaving Delhi two days early after the shortest stay in 14 years (83 days), according to a PTI report. See our <a href="south-asia-monsoon-2026.html">2026 monsoon update</a> for the wider picture.</p>
+
+            <h2>Why These Numbers Differ From IMD&rsquo;s Safdarjung Figures</h2>
+            <div class="note">
+                <strong>ERA5 is a grid, not a rain gauge.</strong> The table above is reanalysis for a roughly 25km cell centred on Delhi, which smooths out the intense local downpours a single gauge records. In heavy years the gap can be large. IMD's Safdarjung station recorded <strong>902.6mm</strong> in the 2025 monsoon (41% above its 1971&ndash;2020 normal of 640.4mm), while our ERA5 value for June&ndash;September 2025 is about <strong>607mm</strong>. Our 30-year ERA5 monsoon average (about 567mm) is also below that official station normal. Use this page for consistent year-to-year comparison, and IMD's station reports for the official gauge totals.
+            </div>
+
+            <h2>Full Year-by-Year Table, 1996&ndash;2025</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Monsoon, Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td>2025</td><td>716</td><td>606</td><td>94</td><td>+1%</td></tr>
+                <tr><td><strong>2024</strong></td><td><strong>1,101</strong></td><td><strong>990</strong></td><td><strong>84</strong></td><td><strong>+55%</strong></td></tr>
+                <tr><td>2023</td><td>860</td><td>672</td><td>98</td><td>+21%</td></tr>
+                <tr><td>2022</td><td>731</td><td>520</td><td>76</td><td>+3%</td></tr>
+                <tr><td>2021</td><td>816</td><td>578</td><td>84</td><td>+15%</td></tr>
+                <tr><td>2020</td><td>585</td><td>372</td><td>79</td><td>-18%</td></tr>
+                <tr><td>2019</td><td>625</td><td>477</td><td>87</td><td>-12%</td></tr>
+                <tr><td>2018</td><td>706</td><td>623</td><td>101</td><td>-0%</td></tr>
+                <tr><td>2017</td><td>584</td><td>481</td><td>83</td><td>-18%</td></tr>
+                <tr><td>2016</td><td>794</td><td>689</td><td>88</td><td>+12%</td></tr>
+                <tr><td>2015</td><td>815</td><td>565</td><td>87</td><td>+15%</td></tr>
+                <tr><td>2014</td><td>494</td><td>328</td><td>74</td><td>-30%</td></tr>
+                <tr><td>2013</td><td>753</td><td>538</td><td>93</td><td>+6%</td></tr>
+                <tr><td>2012</td><td>574</td><td>506</td><td>75</td><td>-19%</td></tr>
+                <tr><td>2011</td><td>657</td><td>572</td><td>88</td><td>-7%</td></tr>
+                <tr><td>2010</td><td>886</td><td>802</td><td>92</td><td>+25%</td></tr>
+                <tr><td>2009</td><td>427</td><td>336</td><td>58</td><td>-40%</td></tr>
+                <tr><td>2008</td><td>791</td><td>690</td><td>89</td><td>+11%</td></tr>
+                <tr><td>2007</td><td>649</td><td>460</td><td>91</td><td>-8%</td></tr>
+                <tr><td>2006</td><td>549</td><td>470</td><td>58</td><td>-23%</td></tr>
+                <tr><td>2005</td><td>719</td><td>606</td><td>80</td><td>+1%</td></tr>
+                <tr><td>2004</td><td>475</td><td>336</td><td>65</td><td>-33%</td></tr>
+                <tr><td>2003</td><td>908</td><td>790</td><td>94</td><td>+28%</td></tr>
+                <tr><td>2002</td><td>402</td><td>289</td><td>60</td><td>-43%</td></tr>
+                <tr><td>2001</td><td>599</td><td>469</td><td>83</td><td>-16%</td></tr>
+                <tr><td>2000</td><td>667</td><td>530</td><td>69</td><td>-6%</td></tr>
+                <tr><td>1999</td><td>687</td><td>623</td><td>65</td><td>-3%</td></tr>
+                <tr><td>1998</td><td>872</td><td>621</td><td>82</td><td>+23%</td></tr>
+                <tr><td>1997</td><td>866</td><td>616</td><td>111</td><td>+22%</td></tr>
+                <tr><td>1996</td><td>976</td><td>844</td><td>111</td><td>+38%</td></tr>
+            </table>
+            <p><strong>Download the data:</strong> <a href="data/delhi_rainfall_1996_2025.csv" download>delhi_rainfall_1996_2025.csv</a> (annual rainfall, monsoon rainfall and rain days for each year). Figures are rounded to the nearest millimetre in the tables.</p>
+
+            <div class="cta-box">
+                <strong>Compare Delhi with other cities</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Explore rainfall and temperature trends for Delhi and seven other South Asian cities.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Rainfall values are daily totals from the Open-Meteo Historical Weather API, which is based on <strong>ERA5 reanalysis</strong> (Copernicus/ECMWF), for a grid cell at 28.61&deg;N, 77.21&deg;E, downloaded on 23 December 2026 and summed by calendar year. Monsoon totals sum 1 June to 30 September. A rain day has at least 1mm. The 2026 row covers 1 January to 17 December (351 days of data). Averages, medians and trends are calculated from the 30 complete years; the trend is an ordinary least-squares line. Older reports on this site quote some figures read from dashboard charts, so they can differ slightly from the exact totals on this page. Official gauge figures: IMD <a href="https://mausam.imd.gov.in/newdelhi/mcdata/seasonal_report.pdf" target="_blank" rel="noopener">Southwest Monsoon Report 2025, RMC New Delhi</a> and <a href="https://theprint.in/india/southwest-monsoon-withdraws-from-delhi-after-shortest-spell-in-14-years/3051506/" target="_blank" rel="noopener">ThePrint/PTI, 23 September 2026</a>. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">How much rainfall does Delhi get in a year?</p>
+            <p>In our 1996-2025 ERA5 record the average is about 710mm a year (median about 711mm), with individual years ranging from about 402mm (2002) to about 1,101mm (2024). Most years fall between about 500 and 900mm.</p>
+
+            <p class="faq-q">What was Delhi's rainfall in the last 10 years?</p>
+            <p>From 2016 to 2025 Delhi's annual rainfall in our ERA5 data was 794, 584, 706, 625, 585, 816, 731, 861, 1,101 and 716mm. The 10-year average is about 752mm, or about 713mm if 2024 is excluded.</p>
+
+            <p class="faq-q">Which year was Delhi's wettest?</p>
+            <p>2024, with about 1,101mm in our ERA5 data, followed by 1996 (about 976mm), 2003 (about 908mm), 2010 (about 886mm) and 1998 (about 873mm).</p>
+
+            <p class="faq-q">How much rain has Delhi had in 2026?</p>
+            <p>In our ERA5 data, Delhi had about 911mm between 1 January and 17 December 2026, including about 655mm in June to September. That is already higher than every complete year in the record except 2024 and 1996. IMD's Safdarjung station reported 728.6mm of monsoon rain from 1 June to 23 September 2026, 16% above normal.</p>
+
+            <p class="faq-q">Is Delhi getting more rain?</p>
+            <p>Only slightly, and not reliably. The linear trend in our data is about +15mm per decade, but yearly totals swing by about 165mm (standard deviation), so the trend is small and not statistically significant.</p>
+
+            <p class="faq-q">Why do these numbers differ from IMD's Safdarjung figures?</p>
+            <p>Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading. They are smoother than a gauge and can differ a lot in individual wet years: for the 2025 monsoon, IMD's Safdarjung gauge recorded 902.6mm while ERA5 for the Delhi grid cell shows about 607mm.</p>
+
+            <p>Related: <a href="delhi-annual-rainfall.html">Delhi annual rainfall report</a> &middot; <a href="delhi-warming-trend.html">Delhi climate trend</a> &middot; <a href="delhi-extreme-heat-days.html">Delhi extreme heat days</a> &middot; <a href="south-asia-climate-zones.html">Climate zones</a> &middot; <a href="pakistan-annual-rainfall.html">Pakistan rainfall</a> &middot; <a href="sri-lanka-annual-rainfall.html">Sri Lanka rainfall</a></p>
+        </article>
+
+        <footer>
+            Data sources: ERA5 reanalysis via Open-Meteo; IMD &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
