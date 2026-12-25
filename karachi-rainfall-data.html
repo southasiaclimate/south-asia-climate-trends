@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karachi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far) | South Asia Climate Trends</title>
+    <meta name="description" content="Karachi annual rainfall data for every year from 1996 to 2025, with monsoon totals and rain days. The average is about 163mm but the typical year is about 119mm; 2022 was the wettest at about 834mm. Includes 2026 so far and a CSV download." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/karachi-rainfall-data.html" />
+
+    <meta property="og:title" content="Karachi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)" />
+    <meta property="og:description" content="Year-by-year Karachi rainfall table, last 10 years, wettest and driest years, 2026 so far, plus a CSV download." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/karachi-annual-rainfall-1996-2025.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much rainfall does Karachi get in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our 1996-2025 ERA5 record the average is about 163mm a year, but the median year is only about 119mm, because a few very wet years pull the average up. Individual years range from about 27mm (2002) to about 834mm (2022). Commonly quoted long-term normals for Karachi are of the order of 150-250mm depending on the station and period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was Karachi's rainfall in the last 10 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From 2016 to 2025 Karachi's annual rainfall in our ERA5 data was 92, 213, 39, 535, 152, 186, 834, 154, 227 and 341mm. The 10-year average is about 277mm, but the median is only about 199mm. Without 2022 the average is about 215mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which year had the highest rainfall in Karachi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2022, with about 834mm in our ERA5 data, about five times the 30-year average. It was followed by 2019 (about 535mm), 2025 (about 341mm), 2011 (about 235mm) and 2010 (about 228mm). The 2022 total coincides with Pakistan's catastrophic monsoon floods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rain has Karachi had in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our ERA5 data, Karachi had about 111mm between 1 January and 17 December 2026, including about 61mm in June to September and 35 rain days. That is about a third below the 30-year average of 163mm, but only about 7% below the median year (about 119mm), so it is a fairly ordinary dry-leaning year for Karachi. It is a partial year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Karachi getting wetter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this record, yes. The linear trend is about +93mm per decade (p about 0.006) and the decade averages rise from about 77mm (1996-2005) to 135mm (2006-2015) and 277mm (2016-2025). But the rise leans heavily on a few very wet years: leaving out 2022 the trend is about +61mm per decade, and leaving out both 2022 and 2019 it is about +45mm per decade, still positive but half the headline. The number of rain days also rose, by about 9 per decade. Karachi's record is short and dominated by rare events, so treat the trend with caution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do these numbers differ from official Karachi records?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading. Karachi's rain arrives in a few intense spells, and a single gauge can record much more or less than the grid cell average in a given event. Use this page for consistent year-to-year comparison and the Pakistan Meteorological Department for official station data."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / <a href="karachi-annual-rainfall.html">Karachi Rainfall</a> / Data Table
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Pakistan &middot; Karachi &middot; Rainfall Data &middot; 1996&ndash;2025 + 2026 So Far</div>
+            <h1>Karachi Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)</h1>
+            <div class="meta">Published December 25, 2026 &middot; Karachi, Sindh, Pakistan</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Karachi's average annual rainfall over 1996&ndash;2025 is about <strong>163mm</strong>, but the <strong>typical (median) year is only about 119mm</strong>: 14 of the 30 years had under 100mm. The <strong>last 10 years (2016&ndash;2025) averaged about 277mm</strong>, and the highest year was <strong>2022 at about 834mm</strong>. The driest was 2002 at about 27mm. In <strong>2026 so far</strong> (to 17 December) Karachi has had about <strong>111mm</strong> in our data. Below is the full year-by-year table with monsoon totals and rain days.
+            </div>
+
+            <p>Karachi is a desert-edge city where a single average hides the real picture: most years are very dry, and a handful of monsoon years bring most of the water. That is why a year-by-year table is more useful than one number. This page lists the last 10 years first, then the full 30-year record, a chart, and a CSV you can download. For the seasons and the broader story, see our <a href="karachi-annual-rainfall.html">Karachi annual rainfall report</a> and <a href="pakistan-annual-rainfall.html">Annual Rainfall in Pakistan</a>.</p>
+
+            <h2>Karachi Rainfall: The Last 10 Years (2016&ndash;2025)</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td><em>2026*</em></td><td><em>111</em></td><td><em>61</em></td><td><em>35</em></td><td><em>-32%</em></td></tr>
+                <tr><td>2025</td><td>341</td><td>327</td><td>46</td><td>+109%</td></tr>
+                <tr><td>2024</td><td>227</td><td>206</td><td>30</td><td>+39%</td></tr>
+                <tr><td>2023</td><td>154</td><td>132</td><td>33</td><td>-6%</td></tr>
+                <tr><td><strong>2022</strong></td><td><strong>834</strong></td><td><strong>784</strong></td><td><strong>57</strong></td><td><strong>+411%</strong></td></tr>
+                <tr><td>2021</td><td>186</td><td>130</td><td>24</td><td>+14%</td></tr>
+                <tr><td>2020</td><td>152</td><td>141</td><td>24</td><td>-7%</td></tr>
+                <tr><td>2019</td><td>535</td><td>495</td><td>32</td><td>+228%</td></tr>
+                <tr><td>2018</td><td>39</td><td>38</td><td>10</td><td>-76%</td></tr>
+                <tr><td>2017</td><td>213</td><td>179</td><td>33</td><td>+31%</td></tr>
+                <tr><td>2016</td><td>92</td><td>85</td><td>13</td><td>-44%</td></tr>
+            </table>
+            <p><strong>10-year average (2016&ndash;2025): about 277mm</strong>; median about 199mm. Without 2022 the average is about 215mm. Rain days are days with at least 1mm of rain. *2026 is partial, 1 January to 17 December. Percentages are against the 30-year average of 163mm, which is itself well above the median year, so a normal Karachi year often shows as &minus;30% to &minus;50%.</p>
+
+            <figure>
+                <img src="images/karachi-annual-rainfall-1996-2025.png" alt="Bar chart of Karachi annual rainfall from 1996 to 2025 with the 30-year average of 163 mm, 2022 highlighted as the wettest year at 834 mm, 2019 at 535 mm, and a partial 2026 bar at 111 mm" />
+                <figcaption>Karachi annual rainfall, 1996&ndash;2025 (ERA5). The hatched 2026 bar is partial, to 17 December.</figcaption>
+            </figure>
+
+            <h2>Key Numbers From the 30-Year Record</h2>
+            <table>
+                <tr><th>Measure</th><th>Value (ERA5, Karachi grid cell)</th></tr>
+                <tr><td>Average annual rainfall, 1996&ndash;2025</td><td>~163mm (median ~119mm)</td></tr>
+                <tr><td>Highest-rainfall years</td><td>2022 (~834mm), 2019 (~535mm), 2025 (~341mm), 2011 (~235mm), 2010 (~228mm)</td></tr>
+                <tr><td>Lowest-rainfall years</td><td>2002 (~27mm), 2000 (~39mm), 2018 (~39mm), 2005 (~42mm), 2004 (~43mm)</td></tr>
+                <tr><td>Decade averages</td><td>1996&ndash;2005: ~77mm &middot; 2006&ndash;2015: ~135mm &middot; 2016&ndash;2025: ~277mm</td></tr>
+                <tr><td>Years under 100mm</td><td>14 of 30</td></tr>
+                <tr><td>Years of 200mm or more</td><td>9 of 30 (2003, 2007, 2010, 2011, 2017, 2019, 2022, 2024, 2025)</td></tr>
+                <tr><td>June&ndash;September share of the year</td><td>About 87% (about 141mm a year on average)</td></tr>
+                <tr><td>Rain days per year (&ge;1mm)</td><td>4 to 57, about 30 on average over the last 10 years</td></tr>
+                <tr><td>Linear trend, annual rainfall</td><td>About +93mm per decade (p&asymp;0.006); about +61mm without 2022; about +45mm without 2019 and 2022</td></tr>
+                <tr><td>Linear trend, rain days</td><td>About +9 days per decade (p&lt;0.001)</td></tr>
+            </table>
+            <p>Three things stand out. First, <strong>the average misleads</strong>: the 30-year mean is about 163mm, but the median is about 119mm, and the three wettest years (2022, 2019, 2025) alone supply about 35% of the entire 30-year total. Second, <strong>almost all of it comes with the summer monsoon</strong>: about 87% falls in June&ndash;September, so a weak monsoon means a near-zero year. Third, <strong>the record is trending up, but unevenly</strong>. Decade averages have climbed from about 77mm to 135mm to 277mm, and the number of rain days has risen by about nine per decade. Yet a large part of the headline trend of +93mm per decade comes from 2019 and 2022; without them it is about +45mm per decade, still positive and statistically detectable but a much gentler slope. Karachi's wet years are also rare and extreme, so a 30-year line is sensitive to them.</p>
+
+            <h2>2026 So Far</h2>
+            <p>Between 1 January and 17 December 2026, our ERA5 data shows about <strong>111mm</strong> in Karachi, with about <strong>61mm</strong> in June&ndash;September on 35 rain days. That is about a third below the 30-year average of 163mm, but only about 7% below the median year (about 119mm), and well short of the wet 2019, 2022 and 2025 monsoons. It is a partial year, so the final total can rise slightly, though Karachi rarely gets much rain in late December.</p>
+
+            <h2>Why These Numbers Differ From Station Records</h2>
+            <div class="note">
+                <strong>ERA5 is a grid, not a rain gauge.</strong> These values describe a roughly 25km cell around Karachi. Karachi's rain comes in a few intense spells, and a single station can record far more or far less than the cell average in one event, so station totals for individual years can differ substantially from these. Commonly quoted long-term normals for the city are of the order of 150&ndash;250mm, depending on the station and the period. Use this page for consistent year-to-year comparison, and the Pakistan Meteorological Department for official gauge data.
+            </div>
+
+            <h2>Full Year-by-Year Table, 1996&ndash;2025</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td>2025</td><td>341</td><td>327</td><td>46</td><td>+109%</td></tr>
+                <tr><td>2024</td><td>227</td><td>206</td><td>30</td><td>+39%</td></tr>
+                <tr><td>2023</td><td>154</td><td>132</td><td>33</td><td>-6%</td></tr>
+                <tr><td><strong>2022</strong></td><td><strong>834</strong></td><td><strong>784</strong></td><td><strong>57</strong></td><td><strong>+411%</strong></td></tr>
+                <tr><td>2021</td><td>186</td><td>130</td><td>24</td><td>+14%</td></tr>
+                <tr><td>2020</td><td>152</td><td>141</td><td>24</td><td>-7%</td></tr>
+                <tr><td>2019</td><td>535</td><td>495</td><td>32</td><td>+228%</td></tr>
+                <tr><td>2018</td><td>39</td><td>38</td><td>10</td><td>-76%</td></tr>
+                <tr><td>2017</td><td>213</td><td>179</td><td>33</td><td>+31%</td></tr>
+                <tr><td>2016</td><td>92</td><td>85</td><td>13</td><td>-44%</td></tr>
+                <tr><td>2015</td><td>50</td><td>41</td><td>10</td><td>-69%</td></tr>
+                <tr><td>2014</td><td>55</td><td>36</td><td>10</td><td>-66%</td></tr>
+                <tr><td>2013</td><td>119</td><td>102</td><td>15</td><td>-27%</td></tr>
+                <tr><td>2012</td><td>56</td><td>49</td><td>15</td><td>-66%</td></tr>
+                <tr><td>2011</td><td>235</td><td>216</td><td>25</td><td>+44%</td></tr>
+                <tr><td>2010</td><td>228</td><td>217</td><td>22</td><td>+40%</td></tr>
+                <tr><td>2009</td><td>118</td><td>116</td><td>7</td><td>-27%</td></tr>
+                <tr><td>2008</td><td>79</td><td>31</td><td>12</td><td>-51%</td></tr>
+                <tr><td>2007</td><td>215</td><td>160</td><td>26</td><td>+32%</td></tr>
+                <tr><td>2006</td><td>198</td><td>174</td><td>21</td><td>+22%</td></tr>
+                <tr><td>2005</td><td>42</td><td>20</td><td>9</td><td>-74%</td></tr>
+                <tr><td>2004</td><td>43</td><td>21</td><td>15</td><td>-74%</td></tr>
+                <tr><td>2003</td><td>222</td><td>216</td><td>18</td><td>+36%</td></tr>
+                <tr><td>2002</td><td>27</td><td>24</td><td>6</td><td>-84%</td></tr>
+                <tr><td>2001</td><td>98</td><td>96</td><td>10</td><td>-40%</td></tr>
+                <tr><td>2000</td><td>39</td><td>34</td><td>4</td><td>-76%</td></tr>
+                <tr><td>1999</td><td>46</td><td>7</td><td>9</td><td>-72%</td></tr>
+                <tr><td>1998</td><td>85</td><td>51</td><td>13</td><td>-48%</td></tr>
+                <tr><td>1997</td><td>121</td><td>76</td><td>21</td><td>-26%</td></tr>
+                <tr><td>1996</td><td>44</td><td>30</td><td>8</td><td>-73%</td></tr>
+            </table>
+            <p><strong>Download the data:</strong> <a href="data/karachi_rainfall_1996_2025.csv" download>karachi_rainfall_1996_2025.csv</a> (annual rainfall, June&ndash;September rainfall and rain days for each year). Figures are rounded to the nearest millimetre in the tables.</p>
+
+            <div class="cta-box">
+                <strong>Compare Karachi with other cities</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Explore rainfall and temperature trends for Karachi and seven other South Asian cities.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Rainfall values are daily totals from the Open-Meteo Historical Weather API, which is based on <strong>ERA5 reanalysis</strong> (Copernicus/ECMWF), for a grid cell near Karachi (about 24.9&deg;N, 67.0&deg;E), downloaded on 23 December 2026 and summed by calendar year. June&ndash;September totals sum 1 June to 30 September. A rain day has at least 1mm. The 2026 row covers 1 January to 17 December (351 days of data). Averages, medians and trends use the 30 complete years; trends are ordinary least-squares lines with their p-values quoted. Older reports on this site quote some figures read from dashboard charts, so they can differ slightly from the exact totals here. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">How much rainfall does Karachi get in a year?</p>
+            <p>In our 1996-2025 ERA5 record the average is about 163mm a year, but the median year is only about 119mm, because a few very wet years pull the average up. Individual years range from about 27mm (2002) to about 834mm (2022). Commonly quoted long-term normals for Karachi are of the order of 150-250mm depending on the station and period.</p>
+
+            <p class="faq-q">What was Karachi's rainfall in the last 10 years?</p>
+            <p>From 2016 to 2025 Karachi's annual rainfall in our ERA5 data was 92, 213, 39, 535, 152, 186, 834, 154, 227 and 341mm. The 10-year average is about 277mm, but the median is only about 199mm. Without 2022 the average is about 215mm.</p>
+
+            <p class="faq-q">Which year had the highest rainfall in Karachi?</p>
+            <p>2022, with about 834mm in our ERA5 data, about five times the 30-year average. It was followed by 2019 (about 535mm), 2025 (about 341mm), 2011 (about 235mm) and 2010 (about 228mm). The 2022 total coincides with Pakistan's catastrophic monsoon floods.</p>
+
+            <p class="faq-q">How much rain has Karachi had in 2026?</p>
+            <p>In our ERA5 data, Karachi had about 111mm between 1 January and 17 December 2026, including about 61mm in June to September and 35 rain days. That is about a third below the 30-year average of 163mm, but only about 7% below the median year (about 119mm), so it is a fairly ordinary dry-leaning year for Karachi. It is a partial year.</p>
+
+            <p class="faq-q">Is Karachi getting wetter?</p>
+            <p>In this record, yes. The linear trend is about +93mm per decade (p about 0.006) and the decade averages rise from about 77mm (1996-2005) to 135mm (2006-2015) and 277mm (2016-2025). But the rise leans heavily on a few very wet years: leaving out 2022 the trend is about +61mm per decade, and leaving out both 2022 and 2019 it is about +45mm per decade, still positive but half the headline. The number of rain days also rose, by about 9 per decade. Karachi's record is short and dominated by rare events, so treat the trend with caution.</p>
+
+            <p class="faq-q">Why do these numbers differ from official Karachi records?</p>
+            <p>Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading. Karachi's rain arrives in a few intense spells, and a single gauge can record much more or less than the grid cell average in a given event. Use this page for consistent year-to-year comparison and the Pakistan Meteorological Department for official station data.</p>
+
+            <p>Related: <a href="karachi-annual-rainfall.html">Karachi annual rainfall report</a> &middot; <a href="karachi-warming-trend.html">Karachi climate trend</a> &middot; <a href="pakistan-annual-rainfall.html">Pakistan rainfall</a> &middot; <a href="dhaka-vs-karachi.html">Dhaka vs Karachi</a> &middot; <a href="delhi-rainfall-data.html">Delhi rainfall data</a> &middot; <a href="colombo-rainfall-data.html">Colombo rainfall data</a></p>
+        </article>
+
+        <footer>
+            Data sources: ERA5 reanalysis via Open-Meteo &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
