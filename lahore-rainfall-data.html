@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lahore Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far) | South Asia Climate Trends</title>
+    <meta name="description" content="Lahore annual rainfall data for every year from 1996 to 2025, with monsoon totals and rain days. The average is about 605mm; 2025 was the wettest at about 932mm and 2021 the driest at about 352mm. Includes 2026 so far and a CSV download." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/lahore-rainfall-data.html" />
+
+    <meta property="og:title" content="Lahore Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)" />
+    <meta property="og:description" content="Year-by-year Lahore rainfall table, last 10 years, wettest and driest years, 2026 so far, plus a CSV download." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/lahore-annual-rainfall-1996-2025.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much rainfall does Lahore get in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our 1996-2025 ERA5 record the average is about 605mm a year (median about 591mm), with individual years ranging from about 352mm (2021) to about 932mm (2025). About 70% of it falls in June to September."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was Lahore's rainfall in the last 10 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From 2016 to 2025 Lahore's annual rainfall in our ERA5 data was 509, 597, 585, 558, 534, 352, 662, 782, 654 and 932mm. The 10-year average is about 617mm, or about 582mm without the very wet 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which year had the highest rainfall in Lahore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2025, with about 932mm in our ERA5 data, of which about 732mm fell in June to September. It was followed by 1996 (about 888mm), 1997 (about 821mm), 2023 (about 783mm) and 2015 (about 779mm). The 2025 total coincides with the severe monsoon and river floods in Punjab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rain has Lahore had in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our ERA5 data, Lahore had about 654mm between 1 January and 17 December 2026, including about 472mm in June to September and 92 rain days. That is about 8% above the 30-year average of 605mm, and it is a partial year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Lahore getting wetter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in total. The linear trend is about +13mm per decade (p about 0.68), which is statistically indistinguishable from zero, and the decade averages are almost identical: about 597mm (1996-2005), 601mm (2006-2015) and 617mm (2016-2025). What has changed is how the rain arrives: the number of rain days has tended to fall (about -4 days per decade, weak evidence at p about 0.09) while the average rain per rain day has risen from about 7.2mm to about 8.3mm, which suggests somewhat fewer but heavier rainy days. Treat that as a signal to watch, not a settled change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do these numbers differ from official Lahore records?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading, so they are smoother than a gauge and can miss the peak of a local cloudburst. Use this page for consistent year-to-year comparison and the Pakistan Meteorological Department for official station data."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / <a href="lahore-annual-rainfall.html">Lahore Rainfall</a> / Data Table
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Pakistan &middot; Lahore &middot; Rainfall Data &middot; 1996&ndash;2025 + 2026 So Far</div>
+            <h1>Lahore Rainfall Data: Year-by-Year Table, 1996–2025 (Plus 2026 So Far)</h1>
+            <div class="meta">Published December 25, 2026 &middot; Lahore, Punjab, Pakistan</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Lahore's average annual rainfall over 1996&ndash;2025 is about <strong>605mm</strong>. The <strong>last 10 years (2016&ndash;2025) averaged about 617mm</strong>, and the highest year was <strong>2025 at about 932mm</strong>. The driest was 2021 at about 352mm. In <strong>2026 so far</strong> (to 17 December) Lahore has had about <strong>654mm</strong> in our data. Below is the full year-by-year table with monsoon totals and rain days.
+            </div>
+
+            <p>Lahore's rainfall is a good example of a number that stays put while everything around it moves: decade after decade the average barely changes, yet single years swing by hundreds of millimetres. That is why a year-by-year table is more useful than one average. This page lists the last 10 years first, then the full 30-year record, a chart, and a CSV you can download. For the seasons and the heat story, see our <a href="lahore-annual-rainfall.html">Lahore annual rainfall report</a> and <a href="pakistan-annual-rainfall.html">Annual Rainfall in Pakistan</a>.</p>
+
+            <h2>Lahore Rainfall: The Last 10 Years (2016&ndash;2025)</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td><em>2026*</em></td><td><em>654</em></td><td><em>472</em></td><td><em>92</em></td><td><em>+8%</em></td></tr>
+                <tr><td><strong>2025</strong></td><td><strong>932</strong></td><td><strong>732</strong></td><td><strong>72</strong></td><td><strong>+54%</strong></td></tr>
+                <tr><td>2024</td><td>654</td><td>520</td><td>74</td><td>+8%</td></tr>
+                <tr><td>2023</td><td>782</td><td>528</td><td>79</td><td>+29%</td></tr>
+                <tr><td>2022</td><td>662</td><td>442</td><td>72</td><td>+10%</td></tr>
+                <tr><td>2021</td><td>352</td><td>219</td><td>55</td><td>-42%</td></tr>
+                <tr><td>2020</td><td>534</td><td>252</td><td>75</td><td>-12%</td></tr>
+                <tr><td>2019</td><td>558</td><td>295</td><td>84</td><td>-8%</td></tr>
+                <tr><td>2018</td><td>585</td><td>486</td><td>74</td><td>-3%</td></tr>
+                <tr><td>2017</td><td>597</td><td>438</td><td>85</td><td>-1%</td></tr>
+                <tr><td>2016</td><td>509</td><td>356</td><td>73</td><td>-16%</td></tr>
+            </table>
+            <p><strong>10-year average (2016&ndash;2025): about 617mm</strong>; median about 591mm. Without the very wet 2025, the average is about 582mm. Rain days are days with at least 1mm of rain. *2026 is partial, 1 January to 17 December. The June&ndash;September column covers the monsoon season.</p>
+
+            <figure>
+                <img src="images/lahore-annual-rainfall-1996-2025.png" alt="Bar chart of Lahore annual rainfall from 1996 to 2025 with the 30-year average of 605 mm, 2025 highlighted as the wettest year at 932 mm, and a partial 2026 bar at 654 mm" />
+                <figcaption>Lahore annual rainfall, 1996&ndash;2025 (ERA5). The hatched 2026 bar is partial, to 17 December.</figcaption>
+            </figure>
+
+            <h2>Key Numbers From the 30-Year Record</h2>
+            <table>
+                <tr><th>Measure</th><th>Value (ERA5, Lahore grid cell)</th></tr>
+                <tr><td>Average annual rainfall, 1996&ndash;2025</td><td>~605mm (median ~591mm)</td></tr>
+                <tr><td>Highest-rainfall years</td><td>2025 (~932mm), 1996 (~888mm), 1997 (~821mm), 2023 (~783mm), 2015 (~779mm)</td></tr>
+                <tr><td>Lowest-rainfall years</td><td>2021 (~352mm), 2009 (~389mm), 2002 (~395mm), 2000 (~423mm), 2004 (~454mm)</td></tr>
+                <tr><td>Decade averages</td><td>1996&ndash;2005: ~597mm &middot; 2006&ndash;2015: ~601mm &middot; 2016&ndash;2025: ~617mm</td></tr>
+                <tr><td>Typical swing between years</td><td>About &plusmn;146mm (standard deviation); 7 of 30 years under 500mm, 8 years at 700mm or more</td></tr>
+                <tr><td>June&ndash;September share of the year</td><td>About 70% (about 421mm a year on average)</td></tr>
+                <tr><td>Rain days per year (&ge;1mm)</td><td>55 to 108; about 74 on average over the last 10 years</td></tr>
+                <tr><td>Average rain per rain day</td><td>About 7.2mm (1996&ndash;2005), 7.1mm (2006&ndash;2015), 8.3mm (2016&ndash;2025)</td></tr>
+                <tr><td>Linear trend, annual rainfall</td><td>About +13mm per decade (p&asymp;0.68, no significant trend)</td></tr>
+                <tr><td>Linear trend, rain days</td><td>About &minus;4 days per decade (p&asymp;0.09, weak evidence)</td></tr>
+            </table>
+            <p>Lahore's story is <strong>stability in the total, with year-to-year chaos</strong>. The three decade averages are within about 20mm of each other, and the trend line is statistically flat; it even turns slightly negative (about &minus;10mm per decade) if the very wet 2025 is left out, which shows how little the sign of the trend means here. What does look different is the delivery: <strong>fewer rain days but more rain on each of them</strong>. The count of rain days has drifted down, while the average rain per rain day rose from about 7mm to about 8.3mm (p&asymp;0.03 for that intensity trend). It is a hint that rain is arriving in somewhat heavier bursts, not a settled change,. Within the monsoon itself, 2025 stands out: about 732mm in June&ndash;September, against a 30-year average of about 421mm and a previous best of about 660mm (1996).</p>
+
+            <h2>2026 So Far</h2>
+            <p>Between 1 January and 17 December 2026, our ERA5 data shows about <strong>654mm</strong> in Lahore, about 8% above the 30-year average of 605mm. The June&ndash;September monsoon brought about <strong>472mm</strong>, about 12% above the monsoon average and in the upper half of the record (13th of 31 years), but far short of 2025. The year also had <strong>92 rain days</strong>, the fifth-highest count in the dataset, so the rain was spread over many days rather than concentrated in a few extreme ones. It is a partial year, so the final total can rise slightly.</p>
+
+            <h2>Why These Numbers Differ From Station Records</h2>
+            <div class="note">
+                <strong>ERA5 is a grid, not a rain gauge.</strong> These values describe a roughly 25km cell around Lahore, which smooths intense local downpours. A single station can record much more or less than the cell average in an extreme event, so station totals for individual years, especially flood years such as 2025, can differ substantially from these. Use this page for consistent year-to-year comparison, and the Pakistan Meteorological Department for official gauge data.
+            </div>
+
+            <h2>Full Year-by-Year Table, 1996&ndash;2025</h2>
+            <table>
+                <tr><th>Year</th><th>Annual (mm)</th><th>Jun&ndash;Sep (mm)</th><th>Rain days (&ge;1mm)</th><th>vs 30-year average</th></tr>
+                <tr><td><strong>2025</strong></td><td><strong>932</strong></td><td><strong>732</strong></td><td><strong>72</strong></td><td><strong>+54%</strong></td></tr>
+                <tr><td>2024</td><td>654</td><td>520</td><td>74</td><td>+8%</td></tr>
+                <tr><td>2023</td><td>782</td><td>528</td><td>79</td><td>+29%</td></tr>
+                <tr><td>2022</td><td>662</td><td>442</td><td>72</td><td>+10%</td></tr>
+                <tr><td>2021</td><td>352</td><td>219</td><td>55</td><td>-42%</td></tr>
+                <tr><td>2020</td><td>534</td><td>252</td><td>75</td><td>-12%</td></tr>
+                <tr><td>2019</td><td>558</td><td>295</td><td>84</td><td>-8%</td></tr>
+                <tr><td>2018</td><td>585</td><td>486</td><td>74</td><td>-3%</td></tr>
+                <tr><td>2017</td><td>597</td><td>438</td><td>85</td><td>-1%</td></tr>
+                <tr><td>2016</td><td>509</td><td>356</td><td>73</td><td>-16%</td></tr>
+                <tr><td>2015</td><td>779</td><td>430</td><td>98</td><td>+29%</td></tr>
+                <tr><td>2014</td><td>649</td><td>432</td><td>82</td><td>+7%</td></tr>
+                <tr><td>2013</td><td>701</td><td>472</td><td>88</td><td>+16%</td></tr>
+                <tr><td>2012</td><td>458</td><td>308</td><td>82</td><td>-24%</td></tr>
+                <tr><td>2011</td><td>606</td><td>496</td><td>92</td><td>+0%</td></tr>
+                <tr><td>2010</td><td>570</td><td>501</td><td>91</td><td>-6%</td></tr>
+                <tr><td>2009</td><td>389</td><td>273</td><td>58</td><td>-36%</td></tr>
+                <tr><td>2008</td><td>748</td><td>577</td><td>99</td><td>+24%</td></tr>
+                <tr><td>2007</td><td>579</td><td>397</td><td>81</td><td>-4%</td></tr>
+                <tr><td>2006</td><td>530</td><td>389</td><td>73</td><td>-12%</td></tr>
+                <tr><td>2005</td><td>552</td><td>319</td><td>79</td><td>-9%</td></tr>
+                <tr><td>2004</td><td>454</td><td>235</td><td>70</td><td>-25%</td></tr>
+                <tr><td>2003</td><td>610</td><td>394</td><td>75</td><td>+1%</td></tr>
+                <tr><td>2002</td><td>394</td><td>294</td><td>67</td><td>-35%</td></tr>
+                <tr><td>2001</td><td>629</td><td>517</td><td>85</td><td>+4%</td></tr>
+                <tr><td>2000</td><td>423</td><td>292</td><td>72</td><td>-30%</td></tr>
+                <tr><td>1999</td><td>493</td><td>362</td><td>73</td><td>-18%</td></tr>
+                <tr><td>1998</td><td>701</td><td>519</td><td>90</td><td>+16%</td></tr>
+                <tr><td>1997</td><td>821</td><td>505</td><td>108</td><td>+36%</td></tr>
+                <tr><td>1996</td><td>888</td><td>660</td><td>102</td><td>+47%</td></tr>
+            </table>
+            <p><strong>Download the data:</strong> <a href="data/lahore_rainfall_1996_2025.csv" download>lahore_rainfall_1996_2025.csv</a> (annual rainfall, June&ndash;September rainfall and rain days for each year). Figures are rounded to the nearest millimetre in the tables.</p>
+
+            <div class="cta-box">
+                <strong>Compare Lahore with other cities</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Explore rainfall and temperature trends for Lahore and seven other South Asian cities.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Rainfall values are daily totals from the Open-Meteo Historical Weather API, which is based on <strong>ERA5 reanalysis</strong> (Copernicus/ECMWF), for a grid cell near Lahore (about 31.5&deg;N, 74.3&deg;E), downloaded on 23 December 2026 and summed by calendar year. June&ndash;September totals sum 1 June to 30 September. A rain day has at least 1mm. The 2026 row covers 1 January to 17 December (351 days of data). Averages, medians and trends use the 30 complete years; trends are ordinary least-squares lines with their p-values quoted. Older reports on this site quote some figures read from dashboard charts, so they can differ slightly from the exact totals here. See our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">How much rainfall does Lahore get in a year?</p>
+            <p>In our 1996-2025 ERA5 record the average is about 605mm a year (median about 591mm), with individual years ranging from about 352mm (2021) to about 932mm (2025). About 70% of it falls in June to September.</p>
+
+            <p class="faq-q">What was Lahore's rainfall in the last 10 years?</p>
+            <p>From 2016 to 2025 Lahore's annual rainfall in our ERA5 data was 509, 597, 585, 558, 534, 352, 662, 782, 654 and 932mm. The 10-year average is about 617mm, or about 582mm without the very wet 2025.</p>
+
+            <p class="faq-q">Which year had the highest rainfall in Lahore?</p>
+            <p>2025, with about 932mm in our ERA5 data, of which about 732mm fell in June to September. It was followed by 1996 (about 888mm), 1997 (about 821mm), 2023 (about 783mm) and 2015 (about 779mm). The 2025 total coincides with the severe monsoon and river floods in Punjab.</p>
+
+            <p class="faq-q">How much rain has Lahore had in 2026?</p>
+            <p>In our ERA5 data, Lahore had about 654mm between 1 January and 17 December 2026, including about 472mm in June to September and 92 rain days. That is about 8% above the 30-year average of 605mm, and it is a partial year.</p>
+
+            <p class="faq-q">Is Lahore getting wetter?</p>
+            <p>Not in total. The linear trend is about +13mm per decade (p about 0.68), which is statistically indistinguishable from zero, and the decade averages are almost identical: about 597mm (1996-2005), 601mm (2006-2015) and 617mm (2016-2025). What has changed is how the rain arrives: the number of rain days has tended to fall (about -4 days per decade, weak evidence at p about 0.09) while the average rain per rain day has risen from about 7.2mm to about 8.3mm, which suggests somewhat fewer but heavier rainy days. Treat that as a signal to watch, not a settled change.</p>
+
+            <p class="faq-q">Why do these numbers differ from official Lahore records?</p>
+            <p>Our figures are ERA5 reanalysis for a roughly 25km grid cell, not a rain-gauge reading, so they are smoother than a gauge and can miss the peak of a local cloudburst. Use this page for consistent year-to-year comparison and the Pakistan Meteorological Department for official station data.</p>
+
+            <p>Related: <a href="lahore-annual-rainfall.html">Lahore annual rainfall report</a> &middot; <a href="pakistan-annual-rainfall.html">Pakistan rainfall</a> &middot; <a href="karachi-rainfall-data.html">Karachi rainfall data</a> &middot; <a href="delhi-rainfall-data.html">Delhi rainfall data</a> &middot; <a href="colombo-rainfall-data.html">Colombo rainfall data</a> &middot; <a href="south-asia-climate-maps.html">Climate maps</a></p>
+        </article>
+
+        <footer>
+            Data sources: ERA5 reanalysis via Open-Meteo &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
