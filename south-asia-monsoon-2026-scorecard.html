@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Asia's 2026 Monsoon Scorecard: How Eight Cities Compared | South Asia Climate Trends</title>
+    <meta name="description" content="How did the 2026 monsoon really turn out in South Asia? June-September rainfall for Delhi, Lahore, Mumbai, Islamabad, Colombo, Kathmandu, Dhaka and Karachi compared with 30-year averages and with 2025, plus official PMD, BMD and IMD figures." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/south-asia-monsoon-2026-scorecard.html" />
+
+    <meta property="og:title" content="South Asia's 2026 Monsoon Scorecard: How Eight Cities Compared" />
+    <meta property="og:description" content="Delhi and Lahore above average, Karachi far below: a city-by-city scorecard of the 2026 monsoon with 30 years of ERA5 data." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/south-asia-monsoon-2026-scorecard.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was the 2026 monsoon below normal in South Asia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For India as a whole, yes: the India Meteorological Department put the June-September total at about 87% of the long-period average, the lowest since 2015, and Pakistan's weather service reported a national July-September total about 19% below normal. But in our eight-city ERA5 data the picture is split: Delhi (+16%) and Lahore (+12%) were above their 30-year June-September averages, Mumbai and Islamabad were about normal, and Colombo, Kathmandu, Dhaka and Karachi were below."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which city had the driest 2026 monsoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karachi, with about 61mm in June to September in our ERA5 data, 57% below its 30-year average. Pakistan's weather service reported Karachi about 92% below normal for July to September, and Sindh about 51% below. Against Karachi's median monsoon (about 99mm) the shortfall is about 39%, because a few very wet monsoons raise the average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which city had the wettest 2026 monsoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Delhi, relative to its own climate: about 655mm in June to September, 16% above its 30-year average and 8th of 31 years. Over the whole year Delhi is on course to be one of its wettest, with about 911mm to 17 December, 28% above average and 3rd of 31 years. In absolute terms Kathmandu and Mumbai had the most monsoon rain (about 2,116mm and 1,926mm)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How did the 2026 monsoon compare with 2025?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Much drier in Pakistan and Mumbai, wetter in Dhaka, Kathmandu and Delhi. The June-September total fell from about 861mm to 464mm in Islamabad, 732mm to 472mm in Lahore, 327mm to 61mm in Karachi and 2,327mm to 1,926mm in Mumbai, and rose from about 949mm to 1,061mm in Dhaka, 1,790mm to 2,116mm in Kathmandu and 607mm to 655mm in Delhi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do your numbers differ from the official percentages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Official services compare each season with their own normal (often a different 30-year or longer period) and report province or region averages over a slightly different set of months (Pakistan's figures cover July to September). Our figures are ERA5 grid-cell values for one city, June to September, against the 1996-2025 average. So the direction usually agrees but the percentages do not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the 2027 monsoon be weak too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is too early to say. A strong El Nino is in place, and NOAA expects it to peak within a month or two and weaken in spring. IMD has said it expects El Nino to fade by about June 2027 and that a below-normal 2027 monsoon is not expected, but calls this an early outlook; its formal forecast normally comes in April. See our El Nino and monsoon article, which we update after NOAA's 14 January 2027 update."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / <a href="south-asia-monsoon-2026.html">2026 Monsoon</a> / Final Scorecard
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Regional &middot; 2026 Season Review &middot; Eight Cities</div>
+            <h1>South Asia's 2026 Monsoon Scorecard: How Eight Cities Compared</h1>
+            <div class="meta">Published January 1, 2027 &middot; South Asia</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> The forecast of a weak El Ni&ntilde;o monsoon came true for India as a whole (about <strong>87% of normal</strong>) and for Pakistan (national July&ndash;September rain about <strong>19% below normal</strong>), but <strong>not evenly</strong>. In our ERA5 data for eight cities, <strong>Delhi (+16%) and Lahore (+12%) had above-average June&ndash;September rain</strong>, Mumbai (+1%) and Islamabad (&minus;2%) were about normal, Colombo (&minus;6%), Kathmandu (&minus;8%) and Dhaka (&minus;13%) were a little below, and <strong>Karachi (&minus;57%) was by far the driest</strong>. Across the whole year to 17 December, Delhi is 28% above average (third-wettest in 31 years) while Dhaka is 20% below.
+            </div>
+
+            <p>On 1 September we asked whether South Asia's <a href="south-asia-monsoon-2026.html">2026 monsoon was underperforming</a>, with data through August. The season is now over and the year is almost complete, so this is the final city-by-city answer, built from the same 30-year ERA5 data as our <a href="climate-of-south-asia.html">city rainfall tables</a>. The short version is that "below-normal monsoon" was right in the national totals and wrong in a surprising number of places.</p>
+
+            <h2>What the Forecasters Said, and What the Whole Country Got</h2>
+            <p>The April outlooks called for a below-normal June&ndash;September season because of a developing El Ni&ntilde;o. India's season ended at about 87% of its long-period average (759mm against about 869mm), the lowest since 2015, with the east and north-east at just 74%, the lowest since 1901, the south peninsula at 76%, and the north-west (94%) and centre (97%) much closer to normal. Sources and the month-by-month detail are in our <a href="el-nino-la-nina-indian-monsoon.html">El Ni&ntilde;o and the Indian monsoon article</a>. The pattern matters here: a deficit concentrated in the east and south, and near-normal rain in the north-west, is exactly what our Delhi, Lahore and Dhaka numbers show below.</p>
+
+            <figure>
+                <img src="images/south-asia-monsoon-2026-scorecard.png" alt="Diverging bar chart of June to September 2026 rainfall compared with the 1996 to 2025 average for eight South Asian cities: Delhi +16%, Lahore +12%, Mumbai +1%, Islamabad -2%, Colombo -6%, Kathmandu -8%, Dhaka -13%, Karachi -57%" />
+                <figcaption>June&ndash;September 2026 rainfall versus each city's 1996&ndash;2025 average (ERA5). Teal is above average, red is below.</figcaption>
+            </figure>
+
+            <h2>The Scorecard</h2>
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table>
+                <tr><th>City</th><th>Jun&ndash;Sep 2026 (mm)</th><th>30-year average (mm)</th><th>vs average</th><th>Rank of 31 (1 = wettest)</th><th>Jun&ndash;Sep 2025 (mm)</th><th>Year to 17 Dec vs average (rank)</th></tr>
+                <tr><td><strong>Delhi</strong></td><td>655</td><td>567</td><td>+16%</td><td>8</td><td>606</td><td>+28% (3)</td></tr>
+                <tr><td><strong>Lahore</strong></td><td>472</td><td>421</td><td>+12%</td><td>13</td><td>732</td><td>+8% (10)</td></tr>
+                <tr><td><strong>Mumbai</strong></td><td>1,926</td><td>1,912</td><td>+1%</td><td>16</td><td>2,327</td><td>-3% (17)</td></tr>
+                <tr><td><strong>Islamabad</strong></td><td>464</td><td>471</td><td>-2%</td><td>18</td><td>861</td><td>-7% (19)</td></tr>
+                <tr><td><strong>Colombo</strong></td><td>974</td><td>1,035</td><td>-6%</td><td>21</td><td>989</td><td>-4% (17)</td></tr>
+                <tr><td><strong>Kathmandu</strong></td><td>2,116</td><td>2,299</td><td>-8%</td><td>18</td><td>1,790</td><td>-4% (18)</td></tr>
+                <tr><td><strong>Dhaka</strong></td><td>1,061</td><td>1,215</td><td>-13%</td><td>22</td><td>949</td><td>-20% (30)</td></tr>
+                <tr><td><strong>Karachi</strong></td><td>61</td><td>141</td><td>-57%</td><td>19</td><td>327</td><td>-32% (17)</td></tr>
+                
+            </table>
+            </div>
+            <p>Rank compares 2026 with the 30 years 1996&ndash;2025, so 16 means mid-table. 2026 covers 1 January to 17 December (351 days), and late December adds little rain in these cities, so the year-to-date figure is close to the final one. Colombo's rain is spread through the year (only about 38% falls in June&ndash;September), so its monsoon column is a minor part of its total.</p>
+
+            <h2>City by City</h2>
+            <p><strong>Delhi: the standout.</strong> About 655mm in June&ndash;September, 16% above average and 8th of 31 years. The India Meteorological Department's Safdarjung station reported a similar +16% through late September (see our <a href="delhi-rainfall-data.html">Delhi data page</a>). Outside the monsoon Delhi also had about 256mm against an average of about 143mm, which is why the full year is about 28% above average and third-wettest in the record.</p>
+            <p><strong>Lahore: a wet-side year, but not 2025.</strong> About 472mm, 12% above average (13th of 31), with 92 rain days, the fifth-highest count. It is far below the 2025 monsoon (about 732mm). See <a href="lahore-rainfall-data.html">Lahore's table</a>.</p>
+            <p><strong>Mumbai and Islamabad: close to normal.</strong> Mumbai got about 1,926mm (+1%) and Islamabad about 464mm (&minus;2%). Both look unremarkable against the 30-year average, but both are sharply lower than 2025 (Mumbai down about 17%, Islamabad down about 46%), and Mumbai's year is lower than every one of the last ten except 2018. See <a href="mumbai-rainfall-data.html">Mumbai</a> and <a href="islamabad-rainfall-data.html">Islamabad</a>.</p>
+            <p><strong>Colombo and Kathmandu: slightly below.</strong> About 974mm (&minus;6%) and 2,116mm (&minus;8%). Kathmandu's total is wetter than each of the previous four years. See <a href="colombo-rainfall-data.html">Colombo</a> and <a href="kathmandu-rainfall-data.html">Kathmandu</a>.</p>
+            <p><strong>Dhaka: the driest year of the eight, proportionally.</strong> The monsoon came in about 13% below average, and Bangladesh's weather service reported June 2026 rainfall 29% below normal. Over the whole year to 17 December Dhaka has about 1,558mm, 20% below average, which puts it level with 2025 (about 1,564mm) as the second-driest year in our 31-year record after 2014, the order depending on the last days of December. See <a href="dhaka-rainfall-data.html">Dhaka's table</a>.</p>
+            <p><strong>Karachi: a failed monsoon after a flood year.</strong> About 61mm in June&ndash;September against an average of about 141mm (&minus;57%). Pakistan's weather service reported Karachi about 92% below normal for July&ndash;September. But the record is skewed: against the <em>median</em> monsoon (about 99mm) the shortfall is about 39%, and 12 of the 30 years in our record were drier. Karachi's year also had a surprise: about 50mm outside the monsoon against an average of about 22mm, and 35 rain days, the third-highest count in the record, so it was a year of light, frequent rain rather than a dry one. See <a href="karachi-rainfall-data.html">Karachi's table</a>.</p>
+
+            <h2>How This Compares With Official Figures</h2>
+            <table>
+                <tr><th>Source</th><th>Region and period</th><th>Reported departure</th></tr>
+                <tr><td>PMD (via Express Tribune, 1 Oct 2026)</td><td>Pakistan, 1 Jul&ndash;30 Sep: national</td><td>&minus;19.3% (about 120.5mm)</td></tr>
+                <tr><td>PMD</td><td>Sindh / Karachi</td><td>&minus;50.8% (about 71.1mm) / about &minus;92%</td></tr>
+                <tr><td>PMD</td><td>Balochistan / AJK / Khyber Pakhtunkhwa</td><td>&minus;33.7% / &minus;18.4% / &minus;16.3%</td></tr>
+                <tr><td>PMD</td><td>Punjab / Gilgit-Baltistan</td><td>&minus;3.8% / +4.6%</td></tr>
+                <tr><td>BMD (via Prothom Alo, 4 Jul 2026)</td><td>Bangladesh, June</td><td>&minus;29% (normal about 459mm)</td></tr>
+                <tr><td>IMD (our El Ni&ntilde;o article)</td><td>India, Jun&ndash;Sep</td><td>about 87% of the long-period average</td></tr>
+            </table>
+            <p>The direction agrees where we can compare. Karachi and Sindh were the worst in Pakistan, Punjab and the north-west were close to normal, and Bangladesh started dry. The numbers differ for three reasons: official services use their own normals rather than our 1996&ndash;2025 average, Pakistan's figures cover July&ndash;September rather than June&ndash;September, and a city grid cell is not a whole province (Lahore in our data is above average while Punjab overall was 3.8% below, and Islamabad is near average while Khyber Pakhtunkhwa and AJK were 16&ndash;18% below).</p>
+
+            <h2>Against 2025</h2>
+            <p>2026 follows a very wet 2025 in Pakistan and western India, and the contrast is the larger story there. From 2025 to 2026 the June&ndash;September total fell from about 327mm to 61mm in Karachi, 861mm to 464mm in Islamabad, 732mm to 472mm in Lahore and 2,327mm to 1,926mm in Mumbai, while it rose from about 949mm to 1,061mm in Dhaka, 1,790mm to 2,116mm in Kathmandu and 607mm to 655mm in Delhi. It is a reminder of how much a single monsoon can swing: the same cities' years are more different from each other than the 30-year averages are.</p>
+
+            <h2>What Comes Next</h2>
+            <p>The Pacific is still in a strong El Ni&ntilde;o. NOAA's December update (10 December) expects it to peak within one to two months and weaken in spring, and the next update is due 14 January 2027. The Columbia University IRI's October model plume favoured neutral conditions by June&ndash;August 2027 (about 51%). IMD has said it expects El Ni&ntilde;o to fade by about June 2027 and that a below-normal 2027 monsoon is not expected, though it calls this an early outlook; India's formal first forecast normally comes in April. Our <a href="el-nino-la-nina-indian-monsoon.html">El Ni&ntilde;o article</a> will be updated after NOAA's January release. This report does not forecast 2027.</p>
+
+            <div class="cta-box">
+                <strong>Explore each city's full record</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Year-by-year tables for all eight cities, or the interactive dashboard for rainfall and temperature trends.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>City figures are daily totals from the Open-Meteo Historical Weather API (ERA5 reanalysis, about 25km grid cells), downloaded on 23 December 2026. June&ndash;September is 1 June to 30 September. The 30-year average and ranks use 1996&ndash;2025; 2026 covers 1 January to 17 December. ERA5 is smoother than a rain gauge, so it can miss the peak of local downpours; use it for comparing years, and national meteorological services for official station data. Official figures in the table are as reported by the named outlets, not recomputed by us. Details for each city are on its data page, and methodology is on our <a href="era5-ecmwf-data-methodology.html">ERA5 page</a>.</p>
+            <p>Sources: <a href="https://tribune.com.pk/story/2632341/sindh-records-countrys-biggest-rainfall-deficit" target="_blank" rel="noopener">Sindh records country's biggest rainfall deficit (The Express Tribune, 1 October 2026, PMD data)</a>; <a href="https://en.prothomalo.com/environment/j529qna984" target="_blank" rel="noopener">Lowest June rainfall in 7 years (Prothom Alo, 4 July 2026, BMD data)</a>. India's figures and the NOAA and IMD outlooks are cited in our <a href="el-nino-la-nina-indian-monsoon.html">El Ni&ntilde;o article</a>; Delhi's Safdarjung figure is cited on our <a href="delhi-rainfall-data.html">Delhi page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">Was the 2026 monsoon below normal in South Asia?</p>
+            <p>For India as a whole, yes: the India Meteorological Department put the June-September total at about 87% of the long-period average, the lowest since 2015, and Pakistan's weather service reported a national July-September total about 19% below normal. But in our eight-city ERA5 data the picture is split: Delhi (+16%) and Lahore (+12%) were above their 30-year June-September averages, Mumbai and Islamabad were about normal, and Colombo, Kathmandu, Dhaka and Karachi were below.</p>
+
+            <p class="faq-q">Which city had the driest 2026 monsoon?</p>
+            <p>Karachi, with about 61mm in June to September in our ERA5 data, 57% below its 30-year average. Pakistan's weather service reported Karachi about 92% below normal for July to September, and Sindh about 51% below. Against Karachi's median monsoon (about 99mm) the shortfall is about 39%, because a few very wet monsoons raise the average.</p>
+
+            <p class="faq-q">Which city had the wettest 2026 monsoon?</p>
+            <p>Delhi, relative to its own climate: about 655mm in June to September, 16% above its 30-year average and 8th of 31 years. Over the whole year Delhi is on course to be one of its wettest, with about 911mm to 17 December, 28% above average and 3rd of 31 years. In absolute terms Kathmandu and Mumbai had the most monsoon rain (about 2,116mm and 1,926mm).</p>
+
+            <p class="faq-q">How did the 2026 monsoon compare with 2025?</p>
+            <p>Much drier in Pakistan and Mumbai, wetter in Dhaka, Kathmandu and Delhi. The June-September total fell from about 861mm to 464mm in Islamabad, 732mm to 472mm in Lahore, 327mm to 61mm in Karachi and 2,327mm to 1,926mm in Mumbai, and rose from about 949mm to 1,061mm in Dhaka, 1,790mm to 2,116mm in Kathmandu and 607mm to 655mm in Delhi.</p>
+
+            <p class="faq-q">Why do your numbers differ from the official percentages?</p>
+            <p>Official services compare each season with their own normal (often a different 30-year or longer period) and report province or region averages over a slightly different set of months (Pakistan's figures cover July to September). Our figures are ERA5 grid-cell values for one city, June to September, against the 1996-2025 average. So the direction usually agrees but the percentages do not.</p>
+
+            <p class="faq-q">Will the 2027 monsoon be weak too?</p>
+            <p>It is too early to say. A strong El Nino is in place, and NOAA expects it to peak within a month or two and weaken in spring. IMD has said it expects El Nino to fade by about June 2027 and that a below-normal 2027 monsoon is not expected, but calls this an early outlook; its formal forecast normally comes in April. See our El Nino and monsoon article, which we update after NOAA's 14 January 2027 update.</p>
+
+            <p>Related: <a href="south-asia-monsoon-2026.html">2026 monsoon update (September)</a> &middot; <a href="south-asia-post-monsoon-2026.html">Post-monsoon 2026</a> &middot; <a href="el-nino-la-nina-indian-monsoon.html">El Ni&ntilde;o and the monsoon</a> &middot; <a href="climate-of-south-asia.html">Climate of South Asia</a> &middot; <a href="pakistan-annual-rainfall.html">Pakistan rainfall</a></p>
+        </article>
+
+        <footer>
+            Data sources: ERA5 reanalysis via Open-Meteo &middot; PMD, BMD, IMD as reported &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
