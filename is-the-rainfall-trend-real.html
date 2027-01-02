@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Is That Rainfall Trend Real? How to Test a Climate Trend, With Eight South Asian Cities | South Asia Climate Trends</title>
+    <meta name="description" content="Five checks for telling a real climate trend from noise, applied to 30 years of rainfall in Mumbai, Dhaka, Karachi, Colombo, Kathmandu, Islamabad, Delhi and Lahore. Only three trends pass; two cities with the same slope get opposite verdicts." />
+    <link rel="canonical" href="https://southasiaclimate.github.io/south-asia-climate-trends/is-the-rainfall-trend-real.html" />
+
+    <meta property="og:title" content="Is That Rainfall Trend Real? How to Test a Climate Trend, With Eight South Asian Cities" />
+    <meta property="og:description" content="Karachi and Kathmandu both show about +92mm per decade, but only one of those trends is real. Five checks, eight cities." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/southasiaclimate/south-asia-climate-trends/main/images/rainfall-trend-reliability.png" />
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a p-value, in plain words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It answers one question: if there were really no trend, how often would random year-to-year swings alone produce a slope at least this large? A p-value of 0.006 (Karachi) means about 6 times in 1,000; a p-value of 0.42 (Kathmandu) means about 4 times in 10, which happens all the time. It does not measure how big or how important a trend is, and it does not tell you the trend is caused by anything in particular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a trend that is not significant mean there is no trend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It means the record is too short or too noisy to tell. Kathmandu's +92mm per decade could be a real rise or nothing at all; its likely range runs from about -134 to +361mm per decade. More years of data, or a less noisy measure, would narrow that. Lahore's total rainfall is flat, yet its rain per rain day has risen, which a single annual total cannot show."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do you only use 30 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because that is the period our ERA5 city series covers and the length climatologists traditionally use for a climate normal. It is long enough to show large, steady changes, such as Mumbai's and Dhaka's, but short enough that natural swings lasting a decade or two, such as El Nino cycles and multi-year wet spells, can look like a trend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mumbai's rising rainfall prove climate change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by itself. The rise is large and passes every check here, and it fits the IPCC's expectation of a wetter South Asian summer monsoon over the 21st century. But linking a single city's trend to a cause needs more than a 30-year rainfall series: longer records, several stations, and studies that separate human influence from natural variability. Treat it as a strong local signal, not a proof of cause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can one extreme year change a trend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lot in a noisy record, little in a clear one. Removing Kathmandu's wettest year (2021) cuts its slope from +92 to +27mm per decade. Removing Mumbai's wettest year (2020) barely moves it, from +279 to +258. That difference is a quick test of how much to trust a trend."
+      }
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD8FJCBENG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GD8FJCBENG');
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+            background: #F6F4EF;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem 1.5rem; }
+        .breadcrumb { font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #2E5A5E; text-decoration: none; }
+        header.article-head { margin-bottom: 2rem; }
+        .tag-row { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #2E5A5E; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+        h1 { font-size: 2.1rem; color: #101B2D; line-height: 1.2; margin: 0 0 0.8rem 0; }
+        .meta { color: #8A8A8A; font-size: 0.9rem; }
+        h2 { color: #101B2D; margin-top: 2.4rem; font-size: 1.5rem; border-bottom: 2px solid #D9A441; padding-bottom: 0.4rem; }
+        h3 { color: #101B2D; margin-top: 1.8rem; font-size: 1.2rem; }
+        h4 { color: #2E5A5E; margin-top: 1.4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        p { margin: 0.9rem 0; }
+        img { max-width: 100%; border-radius: 10px; border: 1px solid #E6E2D8; margin: 1rem 0; }
+        .key-figure { font-size: 1.6rem; font-weight: 700; color: #101B2D; margin: 0.3rem 0 1rem 0; }
+        ul { padding-left: 1.3rem; }
+        li { margin-bottom: 0.5rem; }
+        .faq-q { font-weight: 600; margin-top: 1.2rem; }
+        .note {
+            background: #FBF4E4;
+            border-left: 3px solid #D9A441;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #565656;
+            border-radius: 4px;
+            margin: 1.2rem 0;
+        }
+        .answer-box {
+            background: #FFFFFF;
+            border: 1px solid #E6E2D8;
+            border-left: 4px solid #2E5A5E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+        th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid #E6E2D8; vertical-align: top; }
+        th { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; color: #2E5A5E; }
+        .cta-box {
+            background: linear-gradient(160deg, #101B2D 0%, #2E5A5E 100%);
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.5rem 0;
+            color: #F6F4EF;
+        }
+        .cta-box a {
+            display: inline-block;
+            background: #D9A441;
+            color: #101B2D;
+            font-weight: 700;
+            padding: 0.7rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.8rem;
+        }
+        figure { margin: 1.4rem 0; }
+        figcaption { font-size: 0.85rem; color: #565656; margin-top: -0.4rem; }
+        footer { margin-top: 3rem; font-size: 0.85rem; color: #8A8A8A; border-top: 1px solid #E6E2D8; padding-top: 1.2rem; }
+        footer a { color: #2E5A5E; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">South Asia Climate Trends</a> / How to Read a Climate Trend
+        </div>
+
+        <header class="article-head">
+            <div class="tag-row">Explainer &middot; Method &middot; Eight Cities, 1996&ndash;2025</div>
+            <h1>Is That Rainfall Trend Real? How to Test a Climate Trend, With Eight South Asian Cities</h1>
+            <div class="meta">Published January 2, 2027 &middot; South Asia</div>
+        </header>
+
+        <article>
+            <div class="answer-box">
+                <strong>Quick answer:</strong> Of eight South Asian cities, only <strong>three rainfall trends pass every check</strong>: <strong>Mumbai (rising), Dhaka (falling) and Karachi (rising)</strong>. Colombo is borderline, and <strong>Delhi, Lahore, Islamabad and Kathmandu cannot be told apart from zero</strong>. The clearest lesson: <strong>Karachi (+93mm per decade) and Kathmandu (+92mm per decade) have almost the same slope, yet only Karachi's is real</strong>, because Kathmandu's rainfall swings about three times more from year to year.
+            </div>
+
+            <p>A straight line through 30 years of rainfall always has a slope, even if the rainfall is pure chance. The slope is the easy part; the hard part is whether to believe it. Every city page on this site quotes trends, so this article explains the checks we run on them, with the eight cities as worked examples. You can reuse the same five questions on any trend claim you read, from any source.</p>
+
+            <h2>Why a Trend Line Can Mislead</h2>
+            <p>Rainfall in South Asia varies enormously from one year to the next. Kathmandu's annual total has a standard deviation of about 531mm; Lahore's about 146mm. When that year-to-year swing is large compared with the change the line claims to find, the line can be produced by two or three unusual years. The record is also short: 30 yearly points, and natural cycles such as El Ni&ntilde;o and multi-year wet spells can last long enough to masquerade as a trend. Finally, the wettest year sits at one end of the record or the other, and a single extreme near the end can tilt the whole line.</p>
+
+            <h2>Five Checks We Run</h2>
+            <ol>
+                <li><strong>Size against normal swings.</strong> Divide the fitted change over the record by the usual yearly swing (the standard deviation). A ratio well above 1 means the change is bigger than the noise; near or below 1, it is not.</li>
+                <li><strong>The p-value.</strong> The chance that random swings alone would produce a slope this large. Below 0.05 is the usual bar for "statistically significant".</li>
+                <li><strong>Leave out the wettest year.</strong> Re-draw the line without the single wettest year. A real trend survives; a fragile one collapses.</li>
+                <li><strong>A rank-based test.</strong> The Mann&ndash;Kendall test ignores how extreme each year is and only asks whether later years tend to rank above earlier ones, so it is not fooled by one huge year.</li>
+                <li><strong>The likely range.</strong> Resample the 30 years 4,000 times, re-fit the line each time, and keep the middle 95% of slopes. If that range includes zero, the data are consistent with no trend.</li>
+            </ol>
+
+            <figure>
+                <img src="images/rainfall-trend-reliability.png" alt="Dot and range chart of annual rainfall trends 1996 to 2025: Mumbai +279 mm per decade, Colombo +127, Karachi +93, Kathmandu +92, Islamabad +47, Delhi +15, Lahore +13, Dhaka -152. Mumbai, Karachi and Dhaka have ranges that exclude zero; the others include zero." />
+                <figcaption>Annual rainfall trend, 1996&ndash;2025 (ERA5). Dots are best estimates; bars are the likely range from resampling. Teal means the range stays on one side of zero.</figcaption>
+            </figure>
+
+            <h2>The Results for Eight Cities</h2>
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <table>
+                <tr><th>City</th><th>Trend (mm per decade)</th><th>p-value</th><th>Without the wettest year</th><th>Rank test (Mann&ndash;Kendall) p</th><th>Likely range (95%)</th><th>Change &divide; yearly swing</th><th>Verdict</th></tr>
+                <tr><td><strong>Mumbai</strong></td><td>+279</td><td>0.001</td><td>+258 (2020 out; p 0.003)</td><td>0.002</td><td>+148 to +392</td><td>1.8&times;</td><td><strong>Clear rise</strong></td></tr>
+                <tr><td><strong>Dhaka</strong></td><td>&minus;152</td><td>0.02</td><td>&minus;178 (2017 out; p 0.003)</td><td>0.006</td><td>&minus;243 to &minus;49</td><td>1.4&times;</td><td><strong>Clear decline</strong></td></tr>
+                <tr><td><strong>Karachi</strong></td><td>+93</td><td>0.006</td><td>+61 (2022 out; p 0.01)</td><td>0.007</td><td>+32 to +169</td><td>1.6&times;</td><td><strong>Clear rise (size uncertain)</strong></td></tr>
+                <tr><td><strong>Colombo</strong></td><td>+127</td><td>0.06</td><td>+90 (2023 out; p 0.17)</td><td>0.18</td><td>&minus;9 to +245</td><td>1.1&times;</td><td><strong>Borderline</strong></td></tr>
+                <tr><td><strong>Islamabad</strong></td><td>+47</td><td>0.26</td><td>+30 (2020 out; p 0.45)</td><td>0.19</td><td>&minus;42 to +143</td><td>0.7&times;</td><td><strong>Can't tell from zero</strong></td></tr>
+                <tr><td><strong>Kathmandu</strong></td><td>+92</td><td>0.42</td><td>+27 (2021 out; p 0.80)</td><td>0.65</td><td>&minus;134 to +361</td><td>0.5&times;</td><td><strong>Can't tell from zero</strong></td></tr>
+                <tr><td><strong>Delhi</strong></td><td>+15</td><td>0.67</td><td>&minus;10 (2024 out; p 0.77)</td><td>0.78</td><td>&minus;59 to +98</td><td>0.3&times;</td><td><strong>Can't tell from zero</strong></td></tr>
+                <tr><td><strong>Lahore</strong></td><td>+13</td><td>0.68</td><td>&minus;10 (2025 out; p 0.75)</td><td>0.60</td><td>&minus;63 to +92</td><td>0.3&times;</td><td><strong>Can't tell from zero</strong></td></tr>
+                
+            </table>
+            </div>
+            <p>Trends are ordinary least-squares lines on annual rainfall, 1996&ndash;2025. The change over the record is the fitted slope times 29 years; the yearly swing is the standard deviation of the annual totals. City details are on each data page: <a href="mumbai-rainfall-data.html">Mumbai</a>, <a href="dhaka-rainfall-data.html">Dhaka</a>, <a href="karachi-rainfall-data.html">Karachi</a>, <a href="colombo-rainfall-data.html">Colombo</a>, <a href="islamabad-rainfall-data.html">Islamabad</a>, <a href="kathmandu-rainfall-data.html">Kathmandu</a>, <a href="delhi-rainfall-data.html">Delhi</a> and <a href="lahore-rainfall-data.html">Lahore</a>.</p>
+
+            <h2>What the Checks Show</h2>
+            <p><strong>Mumbai passes everything.</strong> The slope is +279mm per decade (p&asymp;0.001); removing the wettest year (2020) only trims it to +258; the rank test agrees (p&asymp;0.002); the likely range is +148 to +392mm per decade, entirely above zero; and the fitted change over the record is about 1.8 times the normal yearly swing. It is the most robust rainfall trend in our series.</p>
+            <p><strong>Dhaka passes in the other direction.</strong> The slope is &minus;152mm per decade (p&asymp;0.02), and it gets steeper, to &minus;178, if the wettest year (2017) is removed. The rank test (p&asymp;0.006) and the likely range (&minus;243 to &minus;49) agree. The decline is large against the yearly swing, about 1.4 times.</p>
+            <p><strong>Karachi and Kathmandu: the same slope, opposite verdicts.</strong> Both are about +92mm per decade. Karachi's yearly swing is about 168mm, so that rise is 1.6 times the noise, it survives removing 2022 (+61, p&asymp;0.01), the rank test agrees (p&asymp;0.007), and the likely range (+32 to +169) stays above zero. Kathmandu's swing is about 531mm, so the same rise is only 0.5 times the noise, it falls to +27 (p&asymp;0.80) without 2021, the rank test finds nothing (p&asymp;0.65), and the likely range runs from &minus;134 to +361. Karachi's rise is real but its size is uncertain; Kathmandu's is unproven.</p>
+            <p><strong>Colombo is the borderline case.</strong> +127mm per decade with p&asymp;0.06, but the rank test (p&asymp;0.18) and the leave-one-out line (+90, p&asymp;0.17) are less convincing and the likely range just touches zero (&minus;9 to +245). It may be real, but we describe it as a tendency. Its rain-day count, which has risen significantly, is stronger evidence (see <a href="colombo-rainfall-data.html">Colombo's page</a>).</p>
+            <p><strong>Delhi, Lahore and Islamabad are flat within the noise.</strong> Their changes over the record are only 0.3, 0.3 and 0.7 times the yearly swing, and for Delhi and Lahore the slope turns slightly negative when the single wettest year is removed. A flat total can hide a change in <em>how</em> the rain arrives: Lahore's rain seems to be arriving on fewer, heavier days (weak evidence), and Islamabad's monsoon is significantly wetter while the rest of its year is not (see <a href="lahore-rainfall-data.html">Lahore</a> and <a href="islamabad-rainfall-data.html">Islamabad</a>).</p>
+
+            <h2>What These Checks Can't Do</h2>
+            <div class="note">
+                <strong>Passing the checks is not proof of cause.</strong> Thirty years is short, so decade-scale natural swings can look like trends. We test eight cities, so one borderline result could appear by chance. ERA5 is a reanalysis on a roughly 25km grid, not a rain gauge, so its trends should be confirmed against station records before being relied on. And a significant trend only says the change is unlikely to be pure chance; it says nothing about why it happened or what comes next.
+            </div>
+
+            <h2>A Quick Checklist for Any Trend You Read</h2>
+            <p>When you see a claim such as "rainfall has risen X% in the last decades", ask: How many years does it cover? Does it say how uncertain it is (a range or a p-value)? Would it survive without the single wettest or driest year? Is the change bigger than the ordinary year-to-year swing? Does it come from station records, reanalysis or a model? A claim that answers those well is worth trusting; one that answers none deserves caution. Our <a href="climate-of-south-asia.html">Climate of South Asia</a> guide and <a href="south-asia-climate-trend-report.html">regional trend report</a> apply the same care to the wider picture.</p>
+
+            <div class="cta-box">
+                <strong>Check a trend yourself</strong>
+                <p style="color:#D8DEE0; margin-bottom:0;">Explore rainfall and temperature trends for eight South Asian cities in the interactive dashboard.</p>
+                <a href="https://south-asia-climate-trends.streamlit.app/Dashboard" target="_blank">Open the Interactive Dashboard →</a>
+            </div>
+
+            <h2>Data Source &amp; Methodology</h2>
+            <p>Annual rainfall totals are daily sums from the Open-Meteo Historical Weather API (ERA5 reanalysis) for a grid cell near each city, 1996&ndash;2025, downloaded on 23 December 2026. Trends are ordinary least-squares regression on calendar-year totals (SciPy <code>linregress</code>), expressed per decade. The rank test is Kendall's tau between year and annual total. The likely range is the 2.5th to 97.5th percentile of 4,000 bootstrap slopes, resampling years with replacement. The change over the record is the slope multiplied by 29 years, and the yearly swing is the sample standard deviation of the annual totals. See also our <a href="era5-ecmwf-data-methodology.html">ERA5 methodology page</a>.</p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p class="faq-q">What is a p-value, in plain words?</p>
+            <p>It answers one question: if there were really no trend, how often would random year-to-year swings alone produce a slope at least this large? A p-value of 0.006 (Karachi) means about 6 times in 1,000; a p-value of 0.42 (Kathmandu) means about 4 times in 10, which happens all the time. It does not measure how big or how important a trend is, and it does not tell you the trend is caused by anything in particular.</p>
+
+            <p class="faq-q">Does a trend that is not significant mean there is no trend?</p>
+            <p>No. It means the record is too short or too noisy to tell. Kathmandu's +92mm per decade could be a real rise or nothing at all; its likely range runs from about -134 to +361mm per decade. More years of data, or a less noisy measure, would narrow that. Lahore's total rainfall is flat, yet its rain per rain day has risen, which a single annual total cannot show.</p>
+
+            <p class="faq-q">Why do you only use 30 years?</p>
+            <p>Because that is the period our ERA5 city series covers and the length climatologists traditionally use for a climate normal. It is long enough to show large, steady changes, such as Mumbai's and Dhaka's, but short enough that natural swings lasting a decade or two, such as El Nino cycles and multi-year wet spells, can look like a trend.</p>
+
+            <p class="faq-q">Does Mumbai's rising rainfall prove climate change?</p>
+            <p>Not by itself. The rise is large and passes every check here, and it fits the IPCC's expectation of a wetter South Asian summer monsoon over the 21st century. But linking a single city's trend to a cause needs more than a 30-year rainfall series: longer records, several stations, and studies that separate human influence from natural variability. Treat it as a strong local signal, not a proof of cause.</p>
+
+            <p class="faq-q">How much can one extreme year change a trend?</p>
+            <p>A lot in a noisy record, little in a clear one. Removing Kathmandu's wettest year (2021) cuts its slope from +92 to +27mm per decade. Removing Mumbai's wettest year (2020) barely moves it, from +279 to +258. That difference is a quick test of how much to trust a trend.</p>
+
+            <p>Related: <a href="south-asia-monsoon-2026-scorecard.html">2026 monsoon scorecard</a> &middot; <a href="south-asia-climate-trend-report.html">South Asia climate trend report</a> &middot; <a href="coastal-vs-inland-south-asia.html">Coastal vs inland</a> &middot; <a href="climate-of-south-asia.html">Climate of South Asia</a></p>
+        </article>
+
+        <footer>
+            Data sources: ERA5 reanalysis via Open-Meteo &middot; Built by a meteorologist, MPhil Environmental Sciences.
+            <br /><br />
+            <a href="index.html">← Back to South Asia Climate Trends</a> &middot; <a href="about.html">About</a> &middot; <a href="privacy-policy.html">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>
